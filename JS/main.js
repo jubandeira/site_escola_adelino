@@ -93,11 +93,17 @@ if (videoDirecao && btnPlayVideo) {
 // Botão de Acessibilidade e Fontes (Direto nos elementos)
 const toggleBtn = document.getElementById('toggle-acessibilidade');
 const menuContainer = document.getElementById('menu-acessibilidade');
-const increaseBtn = document.getElementById('increase-font');
-const decreaseBtn = document.getElementById('decrease-font');
+const increaseBtn = document.getElementById('btn-aumentar-fonte');
+const decreaseBtn = document.getElementById('btn-diminuir-fonte');
+const btnContraste = document.getElementById('btn-alto-contraste');
+const btnCinza = document.getElementById('btn-escala-cinza');
+const btnLinks = document.getElementById('btn-sublinhar-links');
+const btnResetAcess = document.getElementById('btn-resetar-acessibilidade');
 
-// Seleciona todos os textos comuns do seu site
-const elementosTexto = document.querySelectorAll('p, h1, h2, h3, h4, a, span, li');
+// Seleciona todos os textos comuns do seu site (ignorando o próprio painel)
+const elementosTexto = document.querySelectorAll(
+  'body > *:not(.menu-acessibilidade) p, body > *:not(.menu-acessibilidade) h1, body > *:not(.menu-acessibilidade) h2, body > *:not(.menu-acessibilidade) h3, body > *:not(.menu-acessibilidade) h4, body > *:not(.menu-acessibilidade) a, body > *:not(.menu-acessibilidade) span, body > *:not(.menu-acessibilidade) li'
+);
 
 let ajusteTamanho = 0; // Controla quanto foi aumentado/diminuído em pixels
 const maxAjuste = 6;  // Limite máximo para não quebrar o layout (+6px)
@@ -115,7 +121,6 @@ if (increaseBtn) {
     if (ajusteTamanho < maxAjuste) {
       ajusteTamanho += step;
       elementosTexto.forEach(el => {
-        // Pega o tamanho atual calculado pelo navegador e soma o ajuste
         let tamanhoAtual = window.getComputedStyle(el).fontSize;
         el.style.fontSize = (parseFloat(tamanhoAtual) + step) + 'px';
       });
@@ -132,6 +137,39 @@ if (decreaseBtn) {
         el.style.fontSize = (parseFloat(tamanhoAtual) - step) + 'px';
       });
     }
+  });
+}
+
+if (btnContraste) {
+  btnContraste.addEventListener('click', () => {
+    document.body.classList.toggle('acess-contraste');
+    btnContraste.classList.toggle('ativo');
+  });
+}
+
+if (btnCinza) {
+  btnCinza.addEventListener('click', () => {
+    document.documentElement.classList.toggle('acess-cinza');
+    btnCinza.classList.toggle('ativo');
+  });
+}
+
+if (btnLinks) {
+  btnLinks.addEventListener('click', () => {
+    document.body.classList.toggle('acess-links');
+    btnLinks.classList.toggle('ativo');
+  });
+}
+
+if (btnResetAcess) {
+  btnResetAcess.addEventListener('click', () => {
+    ajusteTamanho = 0;
+    elementosTexto.forEach(el => {
+      el.style.fontSize = '';
+    });
+    document.body.classList.remove('acess-contraste', 'acess-links');
+    document.documentElement.classList.remove('acess-cinza');
+    [btnContraste, btnCinza, btnLinks].forEach(btn => btn && btn.classList.remove('ativo'));
   });
 }
 document.addEventListener('DOMContentLoaded', () => {

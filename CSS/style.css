@@ -2012,81 +2012,172 @@ body {
     left: 20px;
     right: auto;
   }
+/* --- MENU DE ACESSIBILIDADE (MESMO PADRÃO DO WHATSAPP) --- */
 .menu-acessibilidade {
   position: fixed;
-  top: 58%; /* Posiciona no meio da tela (50%), e o 60% empurra um pouco mais para baixo para ficar abaixo do VLibras */
-  right: 12px; /* Grudado na direita */
-  transform: translateY(-50%); /* Centraliza perfeitamente o bloco verticalmente */
-  display: flex;
-  align-items: center;
-  flex-direction: row-reverse; /* Os botões de A+ e A- abrem para a esquerda */
-  gap: 8px;
+  bottom: 20px;
+  right: 20px;
   z-index: 9999;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 12px;
 }
-/* Reduz o tamanho do botão do bonequinho para 38px (o original era 50px) */
+
 #toggle-acessibilidade {
-  width: 38px;
-  height: 38px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background-color: #0056b3;
+  background-color: #192444;
   color: #ffffff;
-  border: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(25, 36, 68, 0.35);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
 }
 
 #toggle-acessibilidade:hover {
-  background-color: #003d82;
-  transform: scale(1.05);
+  background-color: #253666;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 12px 26px rgba(25, 36, 68, 0.48);
 }
 
-/* Reduz o tamanho do ícone SVG para caber no botão menor */
-#toggle-acessibilidade svg {
-  width: 20px;
-  height: 20px;
+#toggle-acessibilidade:active {
+  transform: scale(0.95);
 }
-/* Opções de fonte (ficam escondidas à esquerda do bonequinho) */
-.opcoes-fonte {
-  display: flex;
-  gap: 6px;
+
+/* Painel flutuante que abre ao clicar no bonequinho */
+.painel-acessibilidade {
+  width: 245px;
+  background: rgba(253, 251, 247, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(25, 36, 68, 0.14);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 18px 38px rgba(25, 36, 68, 0.22);
   opacity: 0;
   visibility: hidden;
-  transform: translateX(10px); /* Animação suave surgindo da direita para a esquerda */
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  transform: translateX(12px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.25s ease,
+              transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.25s ease;
 }
 
-/* Quando ativo, exibe as opções suavemente */
-.menu-acessibilidade.ativo .opcoes-fonte {
+.menu-acessibilidade.ativo .painel-acessibilidade {
   opacity: 1;
   visibility: visible;
-  transform: translateX(0);
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
 }
 
-.opcoes-fonte button {
-  padding: 8px 12px;
-  border-radius: 4px;
-  border: none;
-  background-color: #333;
-  color: #fff;
+.painel-titulo {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #192444;
+  margin-bottom: 10px;
+}
+
+.painel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.painel-grid button {
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(25, 36, 68, 0.14);
+  background-color: #ffffff;
+  color: #192444;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
-  font-weight: bold;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
-.opcoes-fonte button:hover {
-  background-color: #555;
+.painel-grid button:hover {
+  background-color: rgba(25, 36, 68, 0.08);
+}
+
+.painel-grid button.ativo {
+  background-color: #192444;
+  color: #f5c249;
+  border-color: #192444;
+}
+
+.painel-grid .btn-reset {
+  grid-column: span 2;
+  background-color: #f5c249;
+  color: #192444;
+  border-color: #f5c249;
+  margin-top: 2px;
+}
+
+.painel-grid .btn-reset:hover {
+  background-color: #ffd369;
+}
+
+/* --- MODOS DE ACESSIBILIDADE ATIVOS NA PÁGINA --- */
+html.acess-cinza {
+  filter: grayscale(100%);
+}
+
+body.acess-links a,
+body.acess-links button {
+  text-decoration: underline !important;
+  outline: 2px dashed #f5c249 !important;
+  outline-offset: 2px;
+}
+
+body.acess-contraste,
+body.acess-contraste section,
+body.acess-contraste header,
+body.acess-contraste footer,
+body.acess-contraste .card,
+body.acess-contraste .curso-card,
+body.acess-contraste .eja-documents-card {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #f5c249 !important;
+}
+
+body.acess-contraste h1,
+body.acess-contraste h2,
+body.acess-contraste h3,
+body.acess-contraste a {
+  color: #f5c249 !important;
 }
 
 @media (max-width: 768px) {
   .menu-acessibilidade {
-    top: auto !important;       /* Remove o posicionamento de altura da versão desktop */
-    bottom: 20px !important;    /* Distância da parte inferior da tela no celular */
-    right: 12px;                /* Mantém alinhado na direita */
-    transform: none !important; /* Remove o ajuste de centralização vertical */
+    bottom: 18px !important;
+    right: 16px !important;
+    top: auto !important;
+    transform: none !important;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+  }
+
+  #toggle-acessibilidade {
+    width: 48px;
+    height: 48px;
+  }
+
+  #toggle-acessibilidade svg {
+    width: 22px;
+    height: 22px;
   }
 }
 /* --- FILTROS DE CURSOS --- */
@@ -2460,3 +2551,89 @@ body {
     z-index: 1001;
   }
   }
+.whatsapp-flutuante {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 9998;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.whatsapp-flutuante:hover {
+  background-color: #1ebe5d;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 12px 26px rgba(37, 211, 102, 0.5);
+}
+
+.whatsapp-flutuante:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+  .whatsapp-flutuante {
+    bottom: 18px;
+    left: 16px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .whatsapp-flutuante svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.whatsapp-flutuante {
+  background-color: #192444;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px rgba(25, 36, 68, 0.35);
+}
+
+.whatsapp-flutuante:hover {
+  background-color: #253666;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 12px 26px rgba(25, 36, 68, 0.48);
+}
+
+/* Balãozinho discreto ao passar o mouse no computador */
+.whatsapp-flutuante::after {
+  content: "WhatsApp da Escola";
+  position: absolute;
+  left: 64px;
+  background-color: #192444;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.whatsapp-flutuante:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .whatsapp-flutuante::after {
+    display: none;
+  }
+}
