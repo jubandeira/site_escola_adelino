@@ -1219,6 +1219,8 @@ body {
 }
 
 .btn-conquistas {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1228,20 +1230,63 @@ body {
   font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;
-  padding: 14px 24px;
+  padding: 14px 26px;
   border-radius: 999px;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 8px 20px rgba(245, 194, 73, 0.25);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Reflexo de luz que atravessa o botão ao passar o mouse */
+.btn-conquistas::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transition: left 0.55s ease;
+}
+
+.btn-conquistas:hover::before {
+  left: 140%;
 }
 
 .btn-conquistas:hover {
-  background-color: #ffd063;
-  transform: translateY(-2px);
+  background-color: #ffd369;
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(245, 194, 73, 0.45);
+}
+
+/* Efeito de clique */
+.btn-conquistas:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 6px 14px rgba(245, 194, 73, 0.3);
+}
+
+/* Faz a setinha avançar para a direita junto com o hover */
+.btn-conquistas span {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-conquistas:hover span {
+  transform: translateX(6px);
 }
 
 .conquistas-midia {
   position: relative;
   width: 100%;
-  height: 500px;
+  min-height: 410px;
+  height: 100%;
+  background-color: #141c33;
   overflow: hidden;
 }
 
@@ -1249,19 +1294,25 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
-  filter: grayscale(100%);
+  object-position: center 12%;
+  filter: contrast(1.18) brightness(0.92);
   display: block;
+  transition: transform 0.5s ease, filter 0.4s ease;
 }
 
+.card-conquistas:hover .conquistas-midia img {
+  transform: scale(1.04);
+  filter: contrast(1.22) brightness(0.98);
+}
+
+/* Degradê cinematográfico que integra o P&B com o azul-marinho do cartão */
 .conquistas-midia::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top,
-      rgba(16, 23, 44, 0.9) 0%,
-      rgba(16, 23, 44, 0.25) 45%,
-      transparent 100%);
+  background:
+    linear-gradient(to right, #1e2948 0%, rgba(30, 41, 72, 0.55) 22%, transparent 55%),
+    linear-gradient(to top, rgba(16, 23, 44, 0.96) 0%, rgba(16, 23, 44, 0.4) 48%, transparent 100%);
   pointer-events: none;
 }
 
@@ -1301,12 +1352,25 @@ body {
     max-width: 600px;
   }
 
-  .conquistas-conteudo {
-    padding: 36px 32px;
+  /* Puxa a imagem para cima e joga o texto para baixo sem mexer no HTML */
+  .conquistas-midia {
+    order: -1;
+    min-height: 300px;
+    height: 300px;
   }
 
-  .conquistas-midia {
-    height: 320px;
+  /* Ajusta o degradê para fundir a base da foto com o início do texto */
+  .conquistas-midia::after {
+    background: linear-gradient(
+      to top,
+      #1e2948 0%,
+      rgba(30, 41, 72, 0.55) 42%,
+      transparent 100%
+    );
+  }
+
+  .conquistas-conteudo {
+    padding: 28px 32px 36px 32px;
   }
 }
 
@@ -1316,27 +1380,28 @@ body {
   }
 
   .card-conquistas {
-    border-radius: 16px;
+    border-radius: 18px;
+  }
+
+  .conquistas-midia {
+    min-height: 240px;
+    height: 240px;
+  }
+
+  .midia-overlay {
+    bottom: 16px;
+    left: 20px;
+    right: 20px;
   }
 
   .conquistas-conteudo {
-    padding: 28px 22px;
+    padding: 24px 22px 28px 22px;
   }
 
   .btn-conquistas {
     width: 100%;
     padding: 14px 20px;
     font-size: 0.88rem;
-  }
-
-  .conquistas-midia {
-    height: 240px;
-  }
-
-  .midia-overlay {
-    bottom: 18px;
-    left: 18px;
-    right: 18px;
   }
 }
 
@@ -2062,4 +2127,83 @@ body {
     font-size: 13.5px;
     padding: 13px 16px;
   }
+}
+/* 1. Animação nos botões de filtro (Todos, Tecnologia, Cultura...) */
+.filtro-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.25s ease,
+              color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.filtro-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(2, 8, 23, 0.1);
+}
+
+.filtro-btn:active {
+  transform: scale(0.94);
+}
+
+.filtro-btn.ativo {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(2, 8, 23, 0.25);
+}
+
+/* Card dos cursos com zoom e elevação suave ao passar o mouse */
+.curso-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease !important;
+}
+
+.curso-card:hover {
+  transform: translateY(-8px) scale(1.03) !important;
+  box-shadow: 0 18px 34px rgba(2, 8, 23, 0.14) !important;
+  border-color: #cbd5e1;
+  z-index: 2;
+}
+
+/* Mantém o destaque no ícone e no "Saiba mais ->" junto com o card */
+.curso-card .card-icon {
+  transition: transform 0.3s ease;
+}
+
+.curso-card:hover .card-icon {
+  transform: scale(1.08);
+}
+
+.curso-card .card-link {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.curso-card:hover .card-link {
+  transform: translateX(4px);
+}
+@keyframes aparecerCurso {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Estado inicial invisível dos elementos que vão surgir na rolagem */
+.revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revelar.visivel {
+  opacity: 1;
+  transform: translateY(0);
 }

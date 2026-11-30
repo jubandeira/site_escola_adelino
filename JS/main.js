@@ -274,3 +274,24 @@ if (menuToggle && navList) {
     });
   });
 }
+
+// Faz seções, títulos e cards surgirem suavemente conforme o visitante rola a página
+const elementosAnimados = document.querySelectorAll(
+  'section h2, section p, .card, .curso-card, .card-conquistas, .carrossel-formatura'
+);
+
+const observadorScroll = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada, index) => {
+    if (entrada.isIntersecting) {
+      // Pequeno atraso em cascata quando vários cards aparecem juntos
+      entrada.target.style.transitionDelay = `${(index % 3) * 0.08}s`;
+      entrada.target.classList.add('visivel');
+      observadorScroll.unobserve(entrada.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+elementosAnimados.forEach((el) => {
+  el.classList.add('revelar');
+  observadorScroll.observe(el);
+});
