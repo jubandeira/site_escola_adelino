@@ -106,16 +106,58 @@ body {
   transition: 0.3s;
 }
 
-/* --- RESPONSIVIDADE PARA CELULARES --- */
 @media (max-width: 768px) {
   .header-principal {
     padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+
+  /* Manda o botão hambúrguer para a direita sem mexer no HTML */
+  .menu-toggle {
+    order: 2;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    transition: transform 0.3s ease;
   }
 
-  /* Mostra o botão hambúrguer no celular */
-  .menu-toggle {
-    display: flex;
+  /* Transição suave das barrinhas (se forem <span>) */
+  .menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: #0f172a;
+    border-radius: 3px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
   }
+
+  /* Animação para virar um X quando o JS adicionar .active */
+  .menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* Caso o seu .menu-toggle use texto/ícone em vez de 3 <span>, ele gira suavemente */
+  .menu-toggle.active {
+    transform: rotate(90deg);
+  }
+  
 
   /* Painel de links que abre ao clicar no hambúrguer */
   .navbar .nav-list {
@@ -136,10 +178,6 @@ body {
   /* Classe ativada via JavaScript para exibir o menu */
   .navbar .nav-list.active {
     display: flex;
-  }
-
-  .logo-container {
-    gap: 10px;
   }
 
   .navbar a {
@@ -1771,5 +1809,257 @@ body {
     bottom: 20px !important;    /* Distância da parte inferior da tela no celular */
     right: 12px;                /* Mantém alinhado na direita */
     transform: none !important; /* Remove o ajuste de centralização vertical */
+  }
+}
+/* --- FILTROS DE CURSOS --- */
+.filtros-cursos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtro-btn {
+  background-color: rgba(255, 255, 255, 0.55);
+  color: #111827;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filtro-btn:hover {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.filtro-btn.ativo {
+  background-color: #091124;
+  color: #ffffff;
+  border-color: #091124;
+}
+
+/* --- MODAL DE DETALHES DO CURSO (RESPONSIVO) --- */
+#modal-curso.modal-curso-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: rgba(13, 19, 36, 0.68) !important;
+  backdrop-filter: blur(3px);
+  display: none !important;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  z-index: 999999 !important;
+  padding: 20px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#modal-curso.modal-curso-backdrop.aberto {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#modal-curso .modal-curso {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  margin: auto !important;
+  background-color: #ffffff;
+  color: #111827;
+  border-radius: 20px;
+  padding: 28px;
+  box-sizing: border-box;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+  animation: modalEntrar 0.2s ease;
+}
+
+@keyframes modalEntrar {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-curso-fechar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  color: #374151;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-curso-fechar:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.modal-curso-topo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-right: 42px;
+  margin-bottom: 18px;
+}
+
+.modal-curso-icone {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: #dcfce7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-curso-icone img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.modal-curso-categoria {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4b5563;
+  background-color: #f3f4f6;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.modal-curso-titulo {
+  font-size: clamp(20px, 5vw, 26px);
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  overflow-wrap: break-word;
+}
+
+.modal-curso-descricao {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.modal-curso-divisor {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 0 0 18px 0;
+}
+
+.modal-curso-infos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #1f2937;
+}
+
+.modal-curso-infos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-curso-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  background-color: #091124;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 13px 18px;
+  border-radius: 999px;
+  box-sizing: border-box;
+  text-align: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-curso-btn:hover {
+  background-color: #162342;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .filtros-cursos {
+    width: 100%;
+  }
+
+  .filtro-btn {
+    font-size: 12px;
+    padding: 7px 13px;
+  }
+
+  #modal-curso.modal-curso-backdrop {
+    padding: 12px !important;
+  }
+
+  #modal-curso .modal-curso {
+    max-width: 100% !important;
+    max-height: calc(100vh - 24px);
+    border-radius: 18px;
+    padding: 22px 18px;
+  }
+
+  .modal-curso-fechar {
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .modal-curso-descricao {
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+
+  .modal-curso-infos {
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+
+  .modal-curso-btn {
+    font-size: 13.5px;
+    padding: 13px 16px;
   }
 }

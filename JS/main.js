@@ -11,13 +11,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  const mobileMenu = document.getElementById('mobile-menu');
-  const navList = document.querySelector('.nav-list');
-
-  mobileMenu.addEventListener('click', () => {
-    navList.classList.toggle('active');
-  });
-
   const container = document.querySelector('.container-diferenciais');
   if (container) {
     container.style.opacity = '0';
@@ -139,5 +132,145 @@ if (decreaseBtn) {
         el.style.fontSize = (parseFloat(tamanhoAtual) - step) + 'px';
       });
     }
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const modalBackdrop = document.getElementById('modal-curso');
+  const btnFecharModal = document.getElementById('fechar-modal-curso');
+
+  const modalTitulo = document.getElementById('modal-curso-titulo');
+  const modalDescricao = document.getElementById('modal-curso-descricao');
+  const modalCategoria = document.getElementById('modal-curso-categoria');
+  const modalIcone = document.getElementById('modal-curso-icone');
+  const infoTurnoCarga = document.getElementById('info-turno-carga');
+  const modalWhatsapp = document.getElementById('modal-curso-whatsapp');
+
+  function normalizarTexto(texto) {
+    return (texto || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
+
+  function abrirModalCurso(dados) {
+    if (!modalBackdrop) return;
+
+    if (modalTitulo) modalTitulo.textContent = dados.titulo || 'Curso';
+    if (modalDescricao) modalDescricao.textContent = dados.descricao || '';
+    if (modalCategoria) modalCategoria.textContent = dados.categoria || 'CURSO';
+    if (infoTurnoCarga) infoTurnoCarga.textContent = dados.carga || 'Noite • 80h';
+
+    if (modalIcone) {
+      if (dados.iconeSrc) {
+        modalIcone.innerHTML = `<img src="${dados.iconeSrc}" alt="${dados.iconeAlt || ''}">`;
+      } else {
+        modalIcone.textContent = '✦';
+      }
+    }
+
+    if (modalWhatsapp && dados.linkWhatsapp) {
+      modalWhatsapp.href = dados.linkWhatsapp;
+    }
+
+    modalBackdrop.classList.add('aberto');
+    modalBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function fecharModalCurso() {
+    if (!modalBackdrop) return;
+    modalBackdrop.classList.remove('aberto');
+    modalBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  // Clique nos cards e nos links "Saiba mais ->"
+  document.querySelectorAll('.curso-card').forEach((card) => {
+    card.style.cursor = 'pointer';
+
+    card.addEventListener('click', (evento) => {
+      const link = card.querySelector('.card-link');
+      if (evento.target.closest('a')) {
+        evento.preventDefault();
+      }
+
+      const titulo = card.querySelector('.card-body h3')?.textContent?.trim();
+      const descricao = card.querySelector('.card-body p')?.textContent?.trim();
+      const categoria = card.querySelector('.card-tag')?.textContent?.trim();
+      const imgIcone = card.querySelector('.card-icon img');
+      const iconeSrc = imgIcone?.getAttribute('src') || '';
+      const iconeAlt = imgIcone?.getAttribute('alt') || '';
+      const linkWhatsapp = link?.getAttribute('href') || 'https://wa.me/555134831802';
+      const carga = card.dataset.carga || 'Noite • 80h';
+
+      abrirModalCurso({
+        titulo,
+        descricao,
+        categoria,
+        iconeSrc,
+        iconeAlt,
+        linkWhatsapp,
+        carga
+      });
+    });
+  });
+
+  if (btnFecharModal) {
+    btnFecharModal.addEventListener('click', fecharModalCurso);
+  }
+
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener('click', (evento) => {
+      if (evento.target === modalBackdrop) {
+        fecharModalCurso();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && modalBackdrop?.classList.contains('aberto')) {
+      fecharModalCurso();
+    }
+  });
+
+  // Filtro por área (Todos, Tecnologia, Cultura, Idiomas, Gastronomia, Educação, Esportes)
+  const botoesFiltro = document.querySelectorAll('.filtro-btn');
+  const cardsCursos = document.querySelectorAll('.curso-card');
+
+  botoesFiltro.forEach((botao) => {
+    botao.addEventListener('click', () => {
+      botoesFiltro.forEach((b) => b.classList.remove('ativo'));
+      botao.classList.add('ativo');
+
+      const filtro = normalizarTexto(botao.dataset.filtro);
+
+      cardsCursos.forEach((card) => {
+        const categoriaCard = normalizarTexto(card.querySelector('.card-tag')?.textContent);
+        if (filtro === 'todos' || categoriaCard === filtro) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+});
+// Controle do Menu Hambúrguer no Mobile
+const menuToggle = document.querySelector('.menu-toggle');
+const navList = document.querySelector('.navbar .nav-list');
+
+if (menuToggle && navList) {
+  menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('active'); // Faz as barrinhas animarem para X
+    navList.classList.toggle('active');   // Abre e fecha o menu de links
+  });
+
+  // Fecha o menu e volta o X para hambúrguer ao clicar em qualquer link
+  navList.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menuToggle.classList.remove('active');
+      navList.classList.remove('active');
+    });
   });
 }

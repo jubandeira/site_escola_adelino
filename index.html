@@ -277,6 +277,15 @@
                     <p class="cursos-description">Explore áreas de aprendizagem e consulte a escola sobre turmas e vagas
                         atuais.</p>
                 </div>
+                <div class="filtros-cursos" role="tablist" aria-label="Filtrar cursos por área">
+                    <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+                    <button class="filtro-btn" data-filtro="tecnologia">Tecnologia</button>
+                    <button class="filtro-btn" data-filtro="cultura">Cultura</button>
+                    <button class="filtro-btn" data-filtro="idiomas">Idiomas</button>
+                    <button class="filtro-btn" data-filtro="gastronomia">Gastronomia</button>
+                    <button class="filtro-btn" data-filtro="educacao">Educação</button>
+                    <button class="filtro-btn" data-filtro="esportes">Esportes</button>
+                </div>
 
 
             </div>
@@ -487,6 +496,35 @@
 
             </div>
         </section>
+        <div class="modal-curso-backdrop" id="modal-curso" aria-hidden="true">
+            <div class="modal-curso" role="dialog" aria-modal="true" aria-labelledby="modal-curso-titulo">
+                <button type="button" class="modal-curso-fechar" id="fechar-modal-curso"
+                    aria-label="Fechar janela">&times;</button>
+
+                <div class="modal-curso-topo">
+                    <span class="modal-curso-icone" id="modal-curso-icone"></span>
+                    <span class="modal-curso-categoria" id="modal-curso-categoria">CURSO</span>
+                </div>
+
+                <h3 class="modal-curso-titulo" id="modal-curso-titulo">Título do Curso</h3>
+                <p class="modal-curso-descricao" id="modal-curso-descricao">
+                    Descrição do curso.
+                </p>
+
+                <hr class="modal-curso-divisor">
+
+                <ul class="modal-curso-infos">
+                    <li><span>🕒</span> <strong id="info-turno-carga">Noite • 80h</strong></li>
+                    <li><span>✓</span> <span>Curso gratuito</span></li>
+                    <li><span>🎓</span> <span>Certificação</span></li>
+                </ul>
+
+                <a href="https://wa.me/555134831802" target="_blank" rel="noopener noreferrer" class="modal-curso-btn"
+                    id="modal-curso-whatsapp">
+                    Consultar disponibilidade no WhatsApp <span>→</span>
+                </a>
+            </div>
+        </div>
         <section class="secao-formatura" id="formatura">
             <div class="formatura-container">
                 <div class="formatura-header">
