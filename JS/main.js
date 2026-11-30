@@ -295,3 +295,4 @@ elementosAnimados.forEach((el) => {
   el.classList.add('revelar');
   observadorScroll.observe(el);
 });
+
