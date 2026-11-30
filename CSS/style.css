@@ -707,25 +707,25 @@ body {
     gap: 16px;
   }
 }
-
-/* --- EJA SECTION --- */
 .eja-section {
   display: flex;
   max-width: 1200px;
   margin: 40px auto;
   padding: 0 20px;
   gap: 50px;
-  align-items: center;
+  align-items: stretch; /* Faz as duas colunas terem a mesma altura */
 }
 
 .eja-image-container {
   position: relative;
   flex: 1;
+  display: flex; /* Garante que a foto estique até a base da coluna */
 }
 
 .eja-main-photo {
   width: 100%;
-  height: 500px;
+  height: 100%; /* Acompanha a altura inteira do texto + checklist ao lado */
+  min-height: 560px;
   object-fit: cover;
   border-radius: 16px;
 }
@@ -783,61 +783,168 @@ body {
   line-height: 1.5;
 }
 
+/* --- CHECKLIST INTERATIVO DE DOCUMENTOS (EJA) --- */
 .eja-documents-card {
   background-color: #ffffff;
   padding: 24px;
-  border-radius: 16px;
+  border-radius: 20px;
   border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 30px rgba(25, 36, 68, 0.06);
 }
 
-.eja-documents-card img {
-  height: 20px;
-  width: auto;
-}
-
-.eja-card-header h3 {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.eja-documents-grid {
+.checklist-topo {
   display: flex;
-  gap: 20px;
-  margin-bottom: 16px;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
-.eja-doc-list {
-  list-style: none;
-  flex: 1;
-  font-size: 14px;
-  color: #374151;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.eja-doc-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  line-height: 1.4;
-}
-
-.eja-doc-list li::before {
-  content: "✓";
+.checklist-icone-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: #192444;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.checklist-icone-box img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.checklist-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d9488;
+  margin-bottom: 2px;
+}
+
+.checklist-topo h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+}
+
+.checklist-progresso-area {
+  margin-bottom: 16px;
+}
+
+.checklist-progresso-texto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 7px;
+}
+
+.checklist-progresso-texto strong {
+  color: #192444;
+  font-weight: 700;
+}
+
+.checklist-barra-fundo {
+  width: 100%;
+  height: 7px;
+  background-color: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.checklist-barra-preenchimento {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #192444, #f5c249);
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.checklist-barra-preenchimento.completo {
+  background: #16a34a;
+}
+
+.checklist-itens {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.checklist-item:hover {
+  border-color: #cbd5e1;
+  background-color: #f8fafc;
+}
+
+.checklist-item:active {
+  transform: scale(0.99);
+}
+
+.checklist-item input {
+  display: none;
+}
+
+.checklist-caixa {
   width: 20px;
   height: 20px;
-  background-color: #f1f5f9;
-  color: #64748b;
-  border-radius: 50%;
-  font-size: 12px;
-  font-weight: bold;
-  margin-top: 2px;
+  border-radius: 6px;
+  border: 1.5px solid #cbd5e1;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.checklist-nome {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  transition: color 0.2s ease;
+}
+
+.checklist-item.marcado {
+  background-color: #f8fafc;
+  border-color: #192444;
+}
+
+.checklist-item.marcado .checklist-caixa {
+  background-color: #192444;
+  border-color: #192444;
+}
+
+.checklist-item.marcado .checklist-caixa::after {
+  content: "✓";
+  color: #f5c249;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.checklist-item.marcado .checklist-nome {
+  color: #6b7280;
+  text-decoration: line-through;
 }
 
 .eja-card-footer-text {
@@ -848,53 +955,123 @@ body {
 }
 
 .eja-cta-button {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  background-color: #1e293b;
+  background-color: #192444;
   color: #ffffff;
-  padding: 16px 28px;
-  border-radius: 50px;
+  padding: 15px 28px;
+  border-radius: 999px;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 15px;
   width: fit-content;
-  transition: background-color 0.2s;
+  box-shadow: 0 8px 20px rgba(25, 36, 68, 0.25);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Reflexo de luz atravessando o botão no hover */
+.eja-cta-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transition: left 0.55s ease;
+}
+
+.eja-cta-button:hover::before {
+  left: 140%;
 }
 
 .eja-cta-button:hover {
-  background-color: #0f172a;
+  background-color: #24335e;
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(25, 36, 68, 0.38);
 }
 
+.eja-cta-button:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 6px 14px rgba(25, 36, 68, 0.25);
+}
+
+/* Faz a setinha deslizar para a direita no hover */
+.eja-cta-button span {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.eja-cta-button:hover span {
+  transform: translateX(6px);
+}
 @media (max-width: 768px) {
   .eja-section {
     flex-direction: column;
-    gap: 30px;
-    margin: 20px auto;
+    gap: 18px;
+    margin: 24px auto 40px;
     padding: 0 15px;
   }
 
-  .eja-main-photo {
-    height: 350px;
+  /* Faz os filhos diretos participarem da mesma fila vertical no mobile */
+  .eja-content {
+    display: contents;
   }
 
-  .eja-floating-box {
-    bottom: -15px;
-    right: 10px;
-    width: 80%;
-    padding: 16px;
+  /* 1º: Textos no topo */
+  .eja-section .subtitle,
+  .eja-subtitle {
+    order: 1;
+    margin-bottom: -8px;
   }
 
   .eja-title {
+    order: 2;
     font-size: 28px;
   }
 
-  .eja-documents-grid {
-    flex-direction: column;
-    gap: 12px;
+  .eja-description {
+    order: 3;
+  }
+
+  /* 2º: Foto no meio */
+  .eja-image-container {
+    order: 4;
+    width: 100%;
+    margin: 8px 0 22px; /* Respiro para a caixinha amarela não bater no checklist */
+  }
+
+  .eja-main-photo {
+    height: 320px;
+    min-height: unset;
+  }
+
+  .eja-floating-box {
+    bottom: -14px;
+    right: 12px;
+    width: 78%;
+    padding: 14px 16px;
+  }
+
+  /* 3º: Checklist (formulário) e botão embaixo da foto */
+  .eja-documents-card {
+    order: 5;
+    width: 100%;
   }
 
   .eja-cta-button {
+    order: 6;
     width: 100%;
     justify-content: center;
   }
@@ -2012,19 +2189,20 @@ body {
     left: 20px;
     right: auto;
   }
-/* --- MENU DE ACESSIBILIDADE (MESMO PADRÃO DO WHATSAPP) --- */
+/* --- MENU DE ACESSIBILIDADE (BOLINHA + BALÃOZINHO NO HOVER IGUAL AO WHATS) --- */
 .menu-acessibilidade {
   position: fixed;
   bottom: 20px;
   right: 20px;
   z-index: 9999;
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: column-reverse;
   align-items: flex-end;
   gap: 12px;
 }
 
 #toggle-acessibilidade {
+  position: relative;
   width: 54px;
   height: 54px;
   border-radius: 50%;
@@ -2052,7 +2230,32 @@ body {
   transform: scale(0.95);
 }
 
-/* Painel flutuante que abre ao clicar no bonequinho */
+/* Balãozinho "Acessibilidade" que aparece à esquerda no hover */
+#toggle-acessibilidade::after {
+  content: "Acessibilidade";
+  position: absolute;
+  right: 64px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background-color: #192444;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.menu-acessibilidade:not(.ativo) #toggle-acessibilidade:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Painel flutuante que abre acima da bolinha ao clicar */
 .painel-acessibilidade {
   width: 245px;
   background: rgba(253, 251, 247, 0.96);
@@ -2064,7 +2267,7 @@ body {
   box-shadow: 0 18px 38px rgba(25, 36, 68, 0.22);
   opacity: 0;
   visibility: hidden;
-  transform: translateX(12px) scale(0.96);
+  transform: translateY(10px) scale(0.96);
   pointer-events: none;
   transition: opacity 0.25s ease,
               transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2074,7 +2277,7 @@ body {
 .menu-acessibilidade.ativo .painel-acessibilidade {
   opacity: 1;
   visibility: visible;
-  transform: translateX(0) scale(1);
+  transform: translateY(0) scale(1);
   pointer-events: auto;
 }
 
@@ -2166,8 +2369,6 @@ body.acess-contraste a {
     right: 16px !important;
     top: auto !important;
     transform: none !important;
-    flex-direction: column-reverse;
-    align-items: flex-end;
   }
 
   #toggle-acessibilidade {
@@ -2178,6 +2379,10 @@ body.acess-contraste a {
   #toggle-acessibilidade svg {
     width: 22px;
     height: 22px;
+  }
+
+  #toggle-acessibilidade::after {
+    display: none;
   }
 }
 /* --- FILTROS DE CURSOS --- */

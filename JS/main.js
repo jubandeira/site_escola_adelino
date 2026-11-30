@@ -334,3 +334,40 @@ elementosAnimados.forEach((el) => {
   observadorScroll.observe(el);
 });
 
+// --- CHECKLIST INTERATIVO DE DOCUMENTOS (EJA) ---
+const checksEja = document.querySelectorAll('.eja-doc-check');
+const contadorEja = document.getElementById('eja-progresso-contador');
+const barraEja = document.getElementById('eja-barra-progresso');
+
+if (checksEja.length && contadorEja && barraEja) {
+  const totalDocs = checksEja.length;
+
+  function atualizarChecklistEja() {
+    let marcados = 0;
+
+    checksEja.forEach((checkbox) => {
+      const cardItem = checkbox.closest('.checklist-item');
+      if (checkbox.checked) {
+        marcados++;
+        if (cardItem) cardItem.classList.add('marcado');
+      } else {
+        if (cardItem) cardItem.classList.remove('marcado');
+      }
+    });
+
+    const porcentagem = (marcados / totalDocs) * 100;
+    barraEja.style.width = `${porcentagem}%`;
+
+    if (marcados === totalDocs) {
+      contadorEja.textContent = `${marcados} de ${totalDocs} separados • Tudo pronto!`;
+      barraEja.classList.add('completo');
+    } else {
+      contadorEja.textContent = `${marcados} de ${totalDocs} separados`;
+      barraEja.classList.remove('completo');
+    }
+  }
+
+  checksEja.forEach((checkbox) => {
+    checkbox.addEventListener('change', atualizarChecklistEja);
+  });
+}

@@ -131,53 +131,87 @@
                 </div>
             </div>
         </section>
-        <section>
-            <div class="eja-section">
+        <section><div class="eja-section">
 
-                <div class="eja-image-container">
-                    <img src="./img/foto-inicio.png" alt="Alunos em sala de aula" class="eja-main-photo">
+    <div class="eja-image-container">
+        <img src="./img/foto-inicio.png" alt="Alunos em sala de aula" class="eja-main-photo">
 
-                    <div class="eja-floating-box">
-                        <p><img src="./img/relogio.png" alt="Ícone relógio"><br>
-                            Estude à noite, avance no seu tempo.</p>
-                    </div>
+        <div class="eja-floating-box">
+            <p><img src="./img/relogio.png" alt="Ícone relógio"><br>
+                Estude à noite, avance no seu tempo.</p>
+        </div>
+    </div>
+
+    <div class="eja-content">
+
+        <span class="subtitle">EJA — Ensino Médio</span>
+        <h1 class="eja-title">Nunca é tarde para concluir uma etapa.</h1>
+        <p class="eja-description">
+            Volte a estudar no seu tempo, com horários flexíveis à noite e apoio de toda a escola.
+        </p>
+
+        <div class="eja-documents-card" id="checklist-eja">
+            <div class="checklist-topo">
+                <div class="checklist-icone-box">
+                    <img src="./img/papel.png" alt="Ícone folha de papel">
                 </div>
-
-                <div class="eja-content">
-
-                    <span class="subtitle">EJA — Ensino Médio</span>
-                    <h1 class="eja-title">Nunca é tarde para concluir uma etapa.</h1>
-                    <p class="eja-description">
-                        A Educação de Jovens e Adultos é um caminho para quem deseja retomar os estudos e concluir o
-                        Ensino
-                        Médio com uma rotina compatível com o trabalho e a vida adulta.
-                    </p>
-
-                    <div class="eja-documents-card">
-                        <div class="eja-card-header">
-                            <h3><img src="./img/papel.png" alt="Ícone folha de papel">
-                                Documentos normalmente solicitados</h3>
-                        </div>
-
-                        <div class="eja-documents-grid">
-                            <ul class="eja-doc-list">
-                                <li>Documento de identidade e CPF</li>
-                                <li>Histórico escolar ou atestado de escolaridade</li>
-                                <li>Comprovante de residência atualizado</li>
-                                <li>Foto 3x4 e certidão de nascimento ou casamento</li>
-                            </ul>
-                        </div>
-
-                        <p class="eja-card-footer-text">Lista orientativa. Confirme documentos, idades e calendário
-                            diretamente com a secretaria.</p>
-                    </div>
-
-                    <a href="https://wa.me/555134831802?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20inscri%C3%A7%C3%A3o%20do%20EJA."
-                        class="eja-cta-button" target="_blank" rel="noopener noreferrer">
-                        Quero informações sobre matrícula <span>→</span>
-                    </a>
+                <div>
+                    <span class="checklist-eyebrow">PREPARE-SE PARA A MATRÍCULA</span>
+                    <h3>Checklist de documentos</h3>
                 </div>
             </div>
+
+            <div class="checklist-progresso-area">
+                <div class="checklist-progresso-texto">
+                    <span>Seu progresso</span>
+                    <strong id="eja-progresso-contador">0 de 5 separados</strong>
+                </div>
+                <div class="checklist-barra-fundo">
+                    <div class="checklist-barra-preenchimento" id="eja-barra-progresso"></div>
+                </div>
+            </div>
+
+            <div class="checklist-itens">
+                <label class="checklist-item">
+                    <input type="checkbox" class="eja-doc-check">
+                    <span class="checklist-caixa"></span>
+                    <span class="checklist-nome">RG e CPF</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" class="eja-doc-check">
+                    <span class="checklist-caixa"></span>
+                    <span class="checklist-nome">Histórico escolar ou atestado de escolaridade</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" class="eja-doc-check">
+                    <span class="checklist-caixa"></span>
+                    <span class="checklist-nome">Comprovante de residência atualizado</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" class="eja-doc-check">
+                    <span class="checklist-caixa"></span>
+                    <span class="checklist-nome">Foto 3x4</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" class="eja-doc-check">
+                    <span class="checklist-caixa"></span>
+                    <span class="checklist-nome">Certidão de nascimento ou casamento</span>
+                </label>
+            </div>
+
+            <p class="eja-card-footer-text">Marque os documentos que você já separou. A lista é orientativa — confirme detalhes diretamente com a secretaria.</p>
+        </div>
+
+        <a href="https://wa.me/555134831802?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20inscri%C3%A7%C3%A3o%20do%20EJA."
+            class="eja-cta-button" target="_blank" rel="noopener noreferrer">
+            Quero informações sobre matrícula <span>→</span>
+        </a>
+    </div>
+</div>
         </section>
 
         <section class="secao-conheca" id="conheca">
@@ -659,7 +693,7 @@
     </footer>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <div class="menu-acessibilidade" id="menu-acessibilidade">
-        <button id="toggle-acessibilidade" aria-label="Abrir opções de acessibilidade" title="Acessibilidade">
+        <button id="toggle-acessibilidade" aria-label="Abrir opções de acessibilidade">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z" />
             </svg>
