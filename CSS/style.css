@@ -1077,299 +1077,407 @@ body {
   }
 }
 
-/* --- SEÇÃO CONHEÇA A ESCOLA --- */
-.secao-conheca {
-  background-color: #ffffff;
-  padding: 76px 24px;
-  font-family: 'Inter', sans-serif;
+/* --- SEÇÃO CONHEÇA A ESCOLA (VÍDEO DO DIRETOR) --- */
+.conheca-secao {
+  background-color: #fdfbf7;
+  padding: 80px 20px;
+  overflow: hidden;
 }
 
 .conheca-container {
-  max-width: 740px;
+  display: flex;
+  max-width: 1200px;
   margin: 0 auto;
+  gap: 60px;
+  align-items: center;
 }
 
-.conheca-header {
-  max-width: 600px;
-  margin-bottom: 40px;
+/* Coluna da Esquerda: Textos */
+.conheca-escola-content {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.subtitulo-secao {
+.conheca-eyebrow {
   display: block;
-  color: #5b6b8c;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 1.5px;
+  color: #4A5568;
   text-transform: uppercase;
-  margin-bottom: 10px;
 }
 
-.conheca-header h2 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: #141e36;
-  font-size: clamp(1.85rem, 3.5vw, 2.55rem);
-  font-weight: 800;
-  line-height: 1.15;
-  margin-bottom: 16px;
-}
-
-.conheca-header p {
-  color: #5a657d;
-  font-size: 0.96rem;
-  line-height: 1.6;
-}
-
-.card-direcao {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  background-color: #192444;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 22px 45px rgba(20, 30, 54, 0.16);
-}
-
-.direcao-video {
-
-  position: relative;
-
-  width: 100%;
-
-  height: 100%;
-
-  min-height: 290px;
-
-  overflow: hidden;
-
-  background-color: #0d1324;
-
-}
-
-
-
-.direcao-video video {
-
-  width: 100%;
-
-  height: 100%;
-
-  max-width: 100%;
-
-  object-fit: cover;
-
-  display: block;
-
-}
-
-
-
-.video-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.video-overlay h3 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: #ffffff; /* Cor de dentro do texto */
-  font-size: 1.45rem;
-  font-weight: 800;
-  line-height: 1.25;
-  margin-bottom: 8px;
-  max-width: 260px;
-  
-  /* Contorno preto ao redor do texto */
-  text-shadow: 
-    -1px -1px 0 #000,  
-     1px -1px 0 #000,  
-    -1px  1px 0 #000,  
-     1px  1px 0 #000,
-     0px  2px 4px rgba(0, 0, 0, 0.8); /* Uma sombrinha leve de fundo para dar profundidade */
-}
-
-.video-overlay p {
-  color: #d6deed;
-  font-size: 0.84rem;
-  
-  /* Contorno preto ao redor do texto do parágrafo */
-  text-shadow: 
-    -1px -1px 0 #000,  
-     1px -1px 0 #000,  
-    -1px  1px 0 #000,  
-     1px  1px 0 #000,
-     0px  2px 4px rgba(0, 0, 0, 0.8);
-}
-
-.btn-play-mock {
-  width: 48px;  /* Reduzido de 64px para 48px */
-  height: 48px; /* Reduzido de 64px para 48px */
-  border-radius: 50%;
-  background: rgba(245, 194, 73, 0.95);
-  color: #0d1324;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-  margin-bottom: 12px;
-}
-
-.btn-play-mock svg {
-  width: 18px;  /* Reduzido proporcionalmente para caber bem no botão menor */
-  height: 18px;
-  margin-left: 2px;
-  fill: currentColor;
-}
-
-.btn-play-mock:hover {
-  transform: scale(1.12);
-  background: #f5c249;
-  box-shadow: 0 10px 24px rgba(245, 194, 73, 0.4);
-}
-
-
-
-.video-overlay h3 {
-
-  font-family: 'Plus Jakarta Sans', sans-serif;
-
-  color: #ffffff;
-
-  font-size: 1.45rem;
-
-  font-weight: 800;
-
-  line-height: 1.25;
-
-  margin-bottom: 8px;
-
-  max-width: 260px;
-
-}
-
-
-
-.video-overlay p {
-
-  color: #d6deed;
-
-  font-size: 0.84rem;
-
-}
-
-
-
-.video-overlay.escondido {
-
-  opacity: 0;
-
-  pointer-events: none;
-
-}
-
-.direcao-conteudo {
-  padding: 24px 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.tag-amarela {
-  color: #f5c249;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.direcao-conteudo h3 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: #ffffff;
-  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
-  font-weight: 800;
+.conheca-titulo {
+  font-size: 42px;
+  font-weight: 850;
+  color: #192444;
   line-height: 1.2;
-  margin-bottom: 14px;
 }
 
-.direcao-descricao {
-  color: #b8c2d8;
-  font-size: 0.86rem;
+.conheca-descricao {
+  font-size: 16px;
+  color: #4b5563;
   line-height: 1.6;
-  margin-bottom: 16px;
 }
 
-.lista-topicos {
-  list-style: none;
-  margin-bottom: 28px;
+/* Destaques / Benefícios com mais cor */
+.conheca-destaques {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0;
 }
 
-.lista-topicos li {
+.destaque-item {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 10px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-size: 0.86rem;
-  font-weight: 600;
+  padding: 12px 18px;
+  background-color: #ffffff;
+  border: 1.5px solid #e6ecf5;
+  border-left: 4px solid #f5c249; /* Filete dourado na lateral */
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(25, 36, 68, 0.04);
+  transition: transform 0.25s ease,
+              background-color 0.25s ease,
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
 }
 
-.lista-topicos li:last-child {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.icone-topico {
-  color: #f5c249;
+.destaque-icone {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #f5c249; /* Círculo dourado vibrante */
+  color: #192444; /* Ícone azul-marinho em alto contraste */
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(245, 194, 73, 0.35);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
-.aviso-video {
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 10px 14px;
-  color: #9ba8c2;
-  font-size: 0.84rem;
-  line-height: 1.5;
+.destaque-texto {
+  font-size: 15px;
+  font-weight: 750;
+  color: #192444;
+  transition: color 0.25s ease;
 }
 
-@media (max-width: 860px) {
-  .card-direcao {
-    grid-template-columns: 1fr;
+/* Efeito colorido ao passar o mouse */
+.destaque-item:hover {
+  background-color: #192444;
+  border-color: #192444;
+  border-left-color: #f5c249;
+  transform: translateX(6px);
+  box-shadow: 0 10px 22px rgba(25, 36, 68, 0.16);
+}
+
+.destaque-item:hover .destaque-texto {
+  color: #ffffff;
+}
+
+.destaque-item:hover .destaque-icone {
+  transform: scale(1.08);
+}
+/* Botão CTA Principal */
+.conheca-cta-button {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #f5c249;
+  color: #192444;
+  padding: 15px 32px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 750;
+  font-size: 15px;
+  width: fit-content;
+  box-shadow: 0 8px 24px rgba(245, 194, 73, 0.22);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+  margin-top: 15px;
+}
+
+.conheca-cta-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transition: left 0.55s ease;
+}
+
+.conheca-cta-button:hover::before {
+  left: 140%;
+}
+
+.conheca-cta-button:hover {
+  background-color: #ffd369;
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(245, 194, 73, 0.35);
+}
+
+.conheca-cta-button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.conheca-cta-button span {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.conheca-cta-button:hover span {
+  transform: translateX(6px);
+}
+
+/* Coluna da Direita: Vídeo e Formas Orgânicas */
+.conheca-video-col {
+  position: relative;
+  flex: 0.9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}
+
+/* Elementos Orgânicos / Blob Decorativos */
+.decoracao-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  z-index: 1;
+}
+
+.gold-blob {
+  width: 140px;
+  height: 180px;
+  background-color: rgba(245, 194, 73, 0.28);
+  right: -30px;
+  bottom: -10px;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+.navy-blob {
+  width: 200px;
+  height: 200px;
+  background-color: rgba(25, 36, 68, 0.08);
+  left: -40px;
+  top: -10px;
+  border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
+}
+
+/* Grid de Pontinhos Decorativos */
+.decoracao-pontos {
+  position: absolute;
+  width: 80px;
+  height: 100px;
+  background-image: radial-gradient(rgba(25, 36, 68, 0.12) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+  right: -10px;
+  top: -20px;
+  z-index: 1;
+}
+
+/* Card do Vídeo (Aspect Ratio 3:4) */
+.video-player-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 3 / 4;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(25, 36, 68, 0.15);
+  cursor: pointer;
+}
+
+.video-capa {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Fade Escuro na Base para dar leitura ao tempo */
+.video-player-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 40%);
+  z-index: 3;
+}
+
+.video-player-card:hover .video-capa {
+  transform: scale(1.05);
+}
+
+/* Tag ASSISTIR VÍDEO */
+.video-tag-top {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: rgba(25, 36, 68, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  z-index: 4;
+}
+
+/* Botão Play */
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: #f5c249;
+  color: #192444;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(245, 194, 73, 0.5);
+  z-index: 4;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+}
+
+.video-play-btn svg {
+  width: 24px;
+  height: 24px;
+  margin-left: 4px; /* ajuste para centralizar o triângulo */
+}
+
+/* Anel Pulsante */
+.video-player-card:hover .video-play-btn {
+  background-color: #ffd369;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.video-play-btn::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2.5px solid #f5c249;
+  opacity: 0.5;
+  animation: pulsarBotao 2s infinite;
+}
+
+@keyframes pulsarBotao {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+/* Tag de Tempo (2:15) */
+.video-tag-time {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #192444;
+  font-size: 12px;
+  font-weight: 750;
+  padding: 6px 12px;
+  border-radius: 999px;
+  z-index: 4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .conheca-secao {
+    padding: 50px 20px;
   }
 
-  .direcao-video {
-    min-height: 300px;
+  .conheca-container {
+    flex-direction: column;
+    gap: 24px;
   }
 
-  .direcao-conteudo {
-    padding: 36px 28px;
+  /* Desfaz o agrupamento da esquerda só no mobile para intercalar o vídeo */
+  .conheca-escola-content {
+    display: contents;
+  }
+
+  /* 1º: Cabeçalho no topo */
+  .conheca-eyebrow {
+    order: 1;
+    margin-bottom: -14px;
+    margin-top: -30px;
+  }
+
+  .conheca-titulo {
+    order: 2;
+    margin-top: 18px;
+  }
+
+  .conheca-descricao {
+    order: 3;
+  }
+
+  /* 2º: Vídeo no meio, logo acima dos cards */
+  .conheca-video-col {
+    order: 4;
+    width: 100%;
+    padding: 8px 0;
+  }
+
+  /* 3º: Cards coloridos e botão embaixo do vídeo */
+  .conheca-destaques {
+    order: 5;
+    width: 100%;
+    margin: 4px 0;
+  }
+
+  .conheca-cta-button {
+    order: 6;
   }
 }
 
 @media (max-width: 480px) {
-  .secao-conheca {
-    padding: 52px 16px;
+  .conheca-titulo {
+    font-size: 32px;
   }
+  .conheca-cta-button {
+    width: 100%;
+    justify-content: center;
+  }
+  .video-player-card {
+    border-radius: 18px;
+  }
+}
+.video-player-card.tocando::after,
+.video-player-card.tocando .video-play-btn,
+.video-player-card.tocando .video-tag-top,
+.video-player-card.tocando .video-tag-time {
+  display: none;
+}
 
-  .direcao-video {
-    min-height: 250px;
-  }
-
-  .direcao-conteudo {
-    padding: 28px 20px;
-  }
+.video-player-card.tocando .video-capa {
+  transform: none;
 }
 
 /* --- SEÇÃO CURSOS --- */

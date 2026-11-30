@@ -74,22 +74,6 @@ indicadores.forEach((indicador, index) => {
   });
 });
 
-// Vídeo do diretor 
-const videoDirecao = document.getElementById('videoDirecao');
-const overlayVideo = document.getElementById('overlayVideo');
-const btnPlayVideo = document.getElementById('btnPlayVideo');
-
-if (videoDirecao && btnPlayVideo) {
-  btnPlayVideo.addEventListener('click', () => {
-    videoDirecao.play();
-    videoDirecao.setAttribute('controls', 'controls');
-    overlayVideo.classList.add('escondido');
-  });
-}
-  videoDirecao.addEventListener('ended', () => {
-    overlayVideo.classList.remove('escondido');
-    videoDirecao.removeAttribute('controls');
-  });
 // Botão de Acessibilidade e Fontes (Direto nos elementos)
 const toggleBtn = document.getElementById('toggle-acessibilidade');
 const menuContainer = document.getElementById('menu-acessibilidade');
@@ -370,4 +354,13 @@ if (checksEja.length && contadorEja && barraEja) {
   checksEja.forEach((checkbox) => {
     checkbox.addEventListener('change', atualizarChecklistEja);
   });
+}
+
+function tocarVideoDiretor(card) {
+  const video = document.getElementById('video-diretor');
+  if (!video || card.classList.contains('tocando')) return;
+
+  card.classList.add('tocando');
+  video.controls = true;
+  video.play();
 }
