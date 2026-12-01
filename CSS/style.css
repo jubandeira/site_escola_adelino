@@ -2192,6 +2192,7 @@ body {
     font-size: 13px;
   }
 }
+
 /* --- RODAPÉ --- */
 /* =========================================
    RODAPÉ - PADRÃO (CELULAR E TABLET)
@@ -3977,3 +3978,4 @@ body.acess-contraste a {
 .badge-destaque-video {
     pointer-events: none;
 } 
+
