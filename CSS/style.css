@@ -2696,6 +2696,8 @@ body {
 
 /* Carrossel de Vídeos (Layout Coverflow) */
 .movimento-carrossel-wrapper {
+  position: relative;
+  z-index: 2;
   margin-bottom: 48px;
 }
 
@@ -2709,14 +2711,14 @@ body {
   margin: 0 auto 28px auto;
 }
 
-/* Tamanho base mais compacto para os cards */
+/* Mantém o card estável nas dimensões e anima só borda, sombra e brilho */
 .card-video-mural {
   flex: 0 0 auto;
   background-color: #141e36;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  transition: opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Vídeo em destaque (centro) */
@@ -2726,22 +2728,22 @@ body {
   opacity: 1;
   z-index: 2;
   border: 2px solid #f3c449;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(243, 196, 73, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(243, 196, 73, 0.16);
 }
 
-/* Vídeos laterais menores e mais discretos */
+/* Vídeos laterais menores e discretos */
 .card-video-mural.lateral {
   width: 215px;
   height: 370px;
-  opacity: 0.75;
+  opacity: 0.72;
   cursor: pointer;
 }
 
 .card-video-mural.lateral:hover {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
-/* Mantém o vídeo preso dentro do tamanho do card e com bordas arredondadas */
+/* Transição limpa apenas no conteúdo do vídeo (sem esticar o card) */
 .video-frame {
   position: relative;
   width: 100%;
@@ -2756,6 +2758,35 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.26s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.video-frame.saindo-esq video {
+  opacity: 0;
+  transform: translateX(-18px);
+}
+
+.video-frame.saindo-dir video {
+  opacity: 0;
+  transform: translateX(18px);
+}
+
+.video-frame video.trocando-video {
+  opacity: 0.25;
+  transform: scale(1.02);
+}
+
+@keyframes entradaVideoCentral {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .video-overlay-click {
@@ -2765,18 +2796,6 @@ body {
   z-index: 2;
 }
 
-/* Ajuste para celular: mostra apenas o vídeo central bem enquadrado */
-@media (max-width: 768px) {
-  .card-video-mural.lateral {
-    display: none !important;
-  }
-
-  .card-video-mural.central {
-    width: 85%;
-    max-width: 290px;
-    height: 450px;
-  }
-}
 .video-legenda-sobreposta {
   position: absolute;
   top: 0;
@@ -2794,7 +2813,7 @@ body {
 /* Nos vídeos laterais (sem barra de play/pause), o texto desce até a base */
 .card-video-mural.lateral .video-legenda-sobreposta {
   bottom: 0;
-  padding-bottom: 16px;
+  padding-bottom: 18px;
 }
 
 .video-legenda-sobreposta .video-data {
@@ -2827,16 +2846,10 @@ body {
   overflow: hidden;
 }
 
-/* 3. Nos cards laterais (que não têm a barra de controle visível), o texto desce até o rodapé */
-.card-video-mural.lateral .video-legenda-sobreposta {
-  bottom: 0;
-  padding-bottom: 18px;
-}
-
 /* Controles de Navegação (Setas e Contador Centralizados) */
 .movimento-controles {
   position: relative;
-  z-index: 10;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2844,6 +2857,8 @@ body {
 }
 
 .btn-video-mural {
+  position: relative;
+  z-index: 21;
   background-color: #141e36;
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;
@@ -2856,6 +2871,7 @@ body {
   font-size: 1.1rem;
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: all 0.25s ease;
 }
 
@@ -2939,12 +2955,20 @@ body {
 /* Responsividade */
 @media (max-width: 920px) {
   .movimento-track {
-    grid-template-columns: 1fr;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 16px;
   }
-  
+
   .card-video-mural.lateral {
-    display: none; /* Em celulares exibe apenas o destaque central para fluidez */
+    display: none !important;
+  }
+
+  .card-video-mural.central {
+    width: 85%;
+    max-width: 290px;
+    height: 450px;
   }
 
   .movimento-header {
@@ -2957,6 +2981,7 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
 /* --- SEÇÃO FORMATURA --- */
 .secao-formatura {
   background-color: #eef1f6;

@@ -791,51 +791,47 @@ document.addEventListener("DOMContentLoaded", function () {
         contador.textContent = `${numFormatado} / ${totalFormatado}`;
     }
 }
-
-  // Botão Próximo
-
+// Botão Próximo
   if (btnProx) {
     btnProx.addEventListener("click", () => {
       indiceAtual = (indiceAtual + 1) % itens.length;
-
-      atualizarCarrossel();
+      trocarVideoComTransicao(1, atualizarCarrossel);
     });
   }
 
   // Botão Anterior
-
   if (btnAnt) {
     btnAnt.addEventListener("click", () => {
       indiceAtual = (indiceAtual - 1 + itens.length) % itens.length;
-
-      atualizarCarrossel();
+      trocarVideoComTransicao(-1, atualizarCarrossel);
     });
   }
+
   // Suporte para arrastar com o dedo (Swipe) no celular
   let toqueInicioX = 0;
 
   track.addEventListener("touchstart", (e) => {
-      toqueInicioX = e.changedTouches[0].screenX;
+    toqueInicioX = e.changedTouches[0].screenX;
   }, { passive: true });
 
   track.addEventListener("touchend", (e) => {
-      const toqueFimX = e.changedTouches[0].screenX;
-      const diferenca = toqueInicioX - toqueFimX;
+    const toqueFimX = e.changedTouches[0].screenX;
+    const diferenca = toqueInicioX - toqueFimX;
 
-      if (Math.abs(diferenca) > 40) {
-          if (diferenca > 0) {
-              // Arrastou para a esquerda -> Próximo vídeo
-              indiceAtual = (indiceAtual + 1) % itens.length;
-          } else {
-              // Arrastou para a direita -> Vídeo anterior
-              indiceAtual = (indiceAtual - 1 + itens.length) % itens.length;
-          }
-          atualizarCarrossel();
+    if (Math.abs(diferenca) > 40) {
+      if (diferenca > 0) {
+        // Arrastou para a esquerda -> Próximo vídeo
+        indiceAtual = (indiceAtual + 1) % itens.length;
+        trocarVideoComTransicao(1, atualizarCarrossel);
+      } else {
+        // Arrastou para a direita -> Vídeo anterior
+        indiceAtual = (indiceAtual - 1 + itens.length) % itens.length;
+        trocarVideoComTransicao(-1, atualizarCarrossel);
       }
+    }
   }, { passive: true });
 
   // Clique direto nas laterais para trazer o vídeo para o centro
-
   track.addEventListener("click", (e) => {
     const cardLateral = e.target.closest(".card-video-mural.lateral");
 
@@ -843,15 +839,14 @@ document.addEventListener("DOMContentLoaded", function () {
       const indexOriginal = itens.findIndex((item) => item === cardLateral);
 
       if (indexOriginal !== -1) {
+        const direcao = indexOriginal > indiceAtual ? 1 : -1;
         indiceAtual = indexOriginal;
-
-        atualizarCarrossel();
+        trocarVideoComTransicao(direcao, atualizarCarrossel);
       }
     }
   });
 
   // Bloqueia menu de contexto (botão direito) em todos os vídeos
-
   itens.forEach((item) => {
     const video = item.querySelector("video");
 
@@ -861,6 +856,23 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // Inicializa o carrossel
-
   atualizarCarrossel();
 });
+
+function trocarVideoComTransicao(direcao, atualizarEstado) {
+  const frameCentral = document.querySelector(".card-video-mural.central .video-frame");
+
+  if (!frameCentral) {
+    atualizarEstado();
+    return;
+  }
+
+  const classeSaida = direcao >= 0 ? "saindo-esq" : "saindo-dir";
+  frameCentral.classList.remove("saindo-esq", "saindo-dir");
+  frameCentral.classList.add(classeSaida);
+
+  setTimeout(() => {
+    atualizarEstado();
+    frameCentral.classList.remove("saindo-esq", "saindo-dir");
+  }, 150);
+}
