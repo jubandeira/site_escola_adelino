@@ -722,95 +722,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let indiceAtual = 1; // Começa no segundo item (índice 1)
 
-  // function atualizarCarrossel() {
-  //   const prevIndex = (indiceAtual - 1 + itens.length) % itens.length;
-
-  //   const nextIndex = (indiceAtual + 1) % itens.length;
-
-  //   itens.forEach((item, index) => {
-  //     const video = item.querySelector("video");
-
-  //     // Remove classes antigas
-
-  //     item.classList.remove(
-  //       "central",
-  //       "lateral",
-  //       "ativo",
-  //       "pos-esq",
-  //       "pos-dir"
-  //     );
-
-  //     if (index === indiceAtual) {
-  //       // Vídeo Central (Com controles de play/pause ativos)
-
-  //       item.classList.add("central", "ativo");
-
-  //       item.style.display = "flex";
-
-  //       item.style.order = "2";
-
-  //       if (video) {
-  //         video.controls = true; // Exibe os controles apenas no centro
-
-  //         video.setAttribute("controlsList", "nofullscreen nodownload");
-  //       }
-  //     } else if (index === prevIndex) {
-  //       // Vídeo da Esquerda (Sem controles, limpo)
-
-  //       item.classList.add("lateral", "pos-esq");
-
-  //       item.style.display = "flex";
-
-  //       item.style.order = "1";
-
-  //       if (video) {
-  //         video.pause();
-
-  //         video.currentTime = 0;
-
-  //         video.controls = false; // Esconde os controles nas laterais
-  //       }
-  //     } else if (index === nextIndex) {
-  //       // Vídeo da Direita (Sem controles, limpo)
-
-  //       item.classList.add("lateral", "pos-dir");
-
-  //       item.style.display = "flex";
-
-  //       item.style.order = "3";
-
-  //       if (video) {
-  //         video.pause();
-
-  //         video.currentTime = 0;
-
-  //         video.controls = false; // Esconde os controles nas laterais
-  //       }
-  //     } else {
-  //       // Esconde os demais
-
-  //       item.style.display = "none";
-
-  //       if (video) {
-  //         video.pause();
-
-  //         video.currentTime = 0;
-
-  //         video.controls = false;
-  //       }
-  //     }
-  //   });
-
-  //   // Atualiza o contador (ex: 02 / 03)
-
-  //   if (contador) {
-  //     const numFormatado = String(indiceAtual + 1).padStart(2, "0");
-
-  //     const totalFormatado = String(itens.length).padStart(2, "0");
-
-  //     contador.textContent = `${numFormatado} / ${totalFormatado}`;
-  //   }
-  // }
   function atualizarCarrossel() {
     const prevIndex = (indiceAtual - 1 + itens.length) % itens.length;
     const nextIndex = (indiceAtual + 1) % itens.length;
@@ -834,6 +745,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 // Se quiser que ele dê play sozinho assim que clicar na seta, descomente a linha abaixo:
                 // video.play().catch(() => {});
             }
+            if (video) {
+              if (video.readyState === 0) video.load();
+              video.controls = true;
+              video.setAttribute("controlsList", "nofullscreen nodownload");
+          }
         } else if (index === prevIndex) {
             // Vídeo da Esquerda
             item.classList.add("lateral", "pos-esq");
@@ -895,6 +811,28 @@ document.addEventListener("DOMContentLoaded", function () {
       atualizarCarrossel();
     });
   }
+  // Suporte para arrastar com o dedo (Swipe) no celular
+  let toqueInicioX = 0;
+
+  track.addEventListener("touchstart", (e) => {
+      toqueInicioX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  track.addEventListener("touchend", (e) => {
+      const toqueFimX = e.changedTouches[0].screenX;
+      const diferenca = toqueInicioX - toqueFimX;
+
+      if (Math.abs(diferenca) > 40) {
+          if (diferenca > 0) {
+              // Arrastou para a esquerda -> Próximo vídeo
+              indiceAtual = (indiceAtual + 1) % itens.length;
+          } else {
+              // Arrastou para a direita -> Vídeo anterior
+              indiceAtual = (indiceAtual - 1 + itens.length) % itens.length;
+          }
+          atualizarCarrossel();
+      }
+  }, { passive: true });
 
   // Clique direto nas laterais para trazer o vídeo para o centro
 
