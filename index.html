@@ -688,8 +688,9 @@
                         <div class="card-conteudo">
                             <span class="card-numero-grande">01</span>
                             <h3>Festival Internacional</h3>
-                            <p>O curta “De Repente 15”, produzido por nossos alunos, venceu como Melhor Filme na 10ª edição do Festival Internacional de Cinema Estudantil.</p>
-                            <a href="https://oalvoradense.com.br/de-repente-15-conquista-premio-internacional-no-rj/"" class="card-fonte-link" target="_blank" rel="noopener">
+                            <p>O curta “De Repente 15”, produzido por nossos alunos, venceu como Melhor Filme na 10ª
+                                edição do Festival Internacional de Cinema Estudantil.</p>
+                            <a href="https://oalvoradense.com.br/de-repente-15-conquista-premio-internacional-no-rj" class="card-fonte-link" target="_blank" rel="noopener">
                                 <span>Saiba mais</span>
                                 <span>&rarr;</span>
                             </a>
@@ -711,8 +712,10 @@
                         <div class="card-conteudo">
                             <span class="card-numero-grande">02</span>
                             <h3>Prêmio UFRGS</h3>
-                            <p>Alunos investigam a relação entre os meios de transporte em Alvorada e o aquecimento global em projeto premiado.</p>
-                            <a href="https://www.alvorada.rs.gov.br/estudantes-da-rede-municipal-de-alvorada-sao-premiadas-na-21a-edicao-de-salao-cientifico-da-ufrgs/" class="card-fonte-link" target="_blank" rel="noopener">
+                            <p>Alunos investigam a relação entre os meios de transporte em Alvorada e o aquecimento
+                                global em projeto premiado.</p>
+                            <a href="https://www.alvorada.rs.gov.br/estudantes-da-rede-municipal-de-alvorada-sao-premiadas-na-21a-edicao-de-salao-cientifico-da-ufrgs/"
+                                class="card-fonte-link" target="_blank" rel="noopener">
                                 <span>Saiba mais</span>
                                 <span>&rarr;</span>
                             </a>
@@ -737,7 +740,8 @@
                             <span class="card-numero-grande">03</span>
                             <h3>Três trabalhos em eventos da UFRGS</h3>
                             <p>Projetos desenvolvidos na escola são aprovados em eventos científicos universitários.</p>
-                            <a href="https://www.alvorada.rs.gov.br/centro-de-educacao-municipal-adelino-ferreira-borba-tem-tres-trabalhos-aprovados-para-eventos-cientificos-da-ufrgs/" class="card-fonte-link" target="_blank" rel="noopener">
+                            <a href="https://www.alvorada.rs.gov.br/centro-de-educacao-municipal-adelino-ferreira-borba-tem-tres-trabalhos-aprovados-para-eventos-cientificos-da-ufrgs/"
+                                class="card-fonte-link" target="_blank" rel="noopener">
                                 <span>Saiba mais</span>
                                 <span>&rarr;</span>
                             </a>
@@ -746,7 +750,115 @@
 
                 </div>
             </div>
+            <br>
+            <section class="secao-movimento">
+                <div class="conquistas-container">
+
+                    <!-- Cabeçalho da Seção -->
+                    <div class="movimento-header">
+                        <div class="movimento-header-esq">
+                            <span class="subtitulo-movimento">AGORA NA ESCOLA</span>
+                            <h2>Sempre em movimento.</h2>
+                        </div>
+                        <p class="movimento-header-dir">
+                            Um mural para acompanhar projetos, novidades e momentos importantes da comunidade escolar.
+                        </p>
+                    </div>
+
+                    <!-- Carrossel de Vídeos (Estilo Destaque Central) -->
+                    <div class="movimento-carrossel-wrapper">
+                        <div class="movimento-track" id="listaVideosMural">
+
+                            <!-- Vídeo 1 -->
+                            <div class="card-video-mural lateral">
+                                <div class="video-frame">
+                                    <video src="./video-adelino.mp4" preload="metadata"></video>
+                                    <div class="video-overlay-click"></div>
+                                    <div class="video-legenda-sobreposta">
+                                        <span class="video-data">PROJETO PRIMEIRA TELA</span>
+                                        <h3>Alvorada é referência no cinema estudantil</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vídeo 2 (CENTRAL / DESTAQUE) -->
+                            <div class="card-video-mural central ativo">
+                                <div class="video-frame">
+                                    <video src="./video-guaiba.mp4" controls preload="metadata"></video>
+                                    <div class="badge-destaque-video">DESTAQUE</div>
+                                    <div class="video-legenda-sobreposta">
+                                        <span class="video-data">MAIO DE 2026 &bull; FESTIVAL DE GUAÍBA</span>
+                                        <h3>Projeto Destaque no Festival de Cinema</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vídeo 3 -->
+                            <div class="card-video-mural lateral">
+                                <div class="video-frame">
+                                    <video src="./video-mostra.mp4" preload="metadata"></video>
+                                    <div class="video-overlay-click"></div>
+                                    <div class="video-legenda-sobreposta">
+                                        <span class="video-data">PROJETOS &bull; VIVÊNCIAS</span>
+                                        <h3>Mostras, oficinas e atividades coletivas</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Navegação Centralizada -->
+                        <div class="movimento-controles">
+                            <button type="button" class="btn-video-mural" id="btnAntVideoMural"
+                                aria-label="Vídeo anterior">&larr;</button>
+                            <span class="videos-contador" id="contadorVideosMural">02 / 03</span>
+                            <button type="button" class="btn-video-mural" id="btnProxVideoMural"
+                                aria-label="Próximo vídeo">&rarr;</button>
+                        </div>
+                    </div>
+
+                    <!-- Dois Blocos Informativos Abaixo (Lado a Lado) -->
+                    <div class="movimento-grid-inferior">
+                        <article class="card-movimento-escuro">
+                            <div class="card-escuro-topo">
+                                <span class="card-escuro-icone" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
+                                        </path>
+                                        <circle cx="12" cy="13" r="3"></circle>
+                                    </svg>
+                                </span>
+                                <span class="card-escuro-status">AUDIOVISUAL</span>
+                            </div>
+                            <h3>Curtas e documentários em nova vitrine</h3>
+                            <p>As produções da escola reunidas em um só lugar para fácil acesso de toda a comunidade.
+                            </p>
+                        </article>
+
+                        <article class="card-movimento-escuro">
+                            <div class="card-escuro-topo">
+                                <span class="card-escuro-icone" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="card-escuro-status">PROJETOS</span>
+                            </div>
+                            <h3>Pesquisa e criatividade além dos muros</h3>
+                            <p>Participação em mostras e festivais que aproximam os trabalhos dos estudantes de novos
+                                públicos.</p>
+                        </article>
+                    </div>
+
+                </div>
+            </section>
         </section>
+
         <section class="secao-formatura" id="formatura">
             <div class="formatura-container">
                 <div class="formatura-header">

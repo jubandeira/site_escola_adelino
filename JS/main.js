@@ -544,3 +544,111 @@ function atualizarStatusSecretaria() {
 
 atualizarStatusSecretaria();
 setInterval(atualizarStatusSecretaria, 60000);
+document.addEventListener("DOMContentLoaded", function () {
+    const track = document.getElementById("listaVideosMural");
+    if (!track) return;
+
+    const itens = Array.from(track.querySelectorAll(".card-video-mural"));
+    const btnAnt = document.getElementById("btnAntVideoMural");
+    const btnProx = document.getElementById("btnProxVideoMural");
+    const contador = document.getElementById("contadorVideosMural");
+
+    let indiceAtual = 1; // Começa no segundo item (índice 1)
+
+    function atualizarCarrossel() {
+        const prevIndex = (indiceAtual - 1 + itens.length) % itens.length;
+        const nextIndex = (indiceAtual + 1) % itens.length;
+
+        itens.forEach((item, index) => {
+            const video = item.querySelector("video");
+            
+            // Remove classes antigas
+            item.classList.remove("central", "lateral", "ativo", "pos-esq", "pos-dir");
+
+            if (index === indiceAtual) {
+                // Vídeo Central (Com controles de play/pause ativos)
+                item.classList.add("central", "ativo");
+                item.style.display = "flex";
+                item.style.order = "2";
+                if (video) {
+                    video.controls = true; // Exibe os controles apenas no centro
+                    video.setAttribute("controlsList", "nofullscreen nodownload");
+                }
+            } else if (index === prevIndex) {
+                // Vídeo da Esquerda (Sem controles, limpo)
+                item.classList.add("lateral", "pos-esq");
+                item.style.display = "flex";
+                item.style.order = "1";
+                if (video) {
+                    video.pause();
+                    video.currentTime = 0;
+                    video.controls = false; // Esconde os controles nas laterais
+                }
+            } else if (index === nextIndex) {
+                // Vídeo da Direita (Sem controles, limpo)
+                item.classList.add("lateral", "pos-dir");
+                item.style.display = "flex";
+                item.style.order = "3";
+                if (video) {
+                    video.pause();
+                    video.currentTime = 0;
+                    video.controls = false; // Esconde os controles nas laterais
+                }
+            } else {
+                // Esconde os demais
+                item.style.display = "none";
+                if (video) {
+                    video.pause();
+                    video.currentTime = 0;
+                    video.controls = false;
+                }
+            }
+        });
+
+        // Atualiza o contador (ex: 02 / 03)
+        if (contador) {
+            const numFormatado = String(indiceAtual + 1).padStart(2, '0');
+            const totalFormatado = String(itens.length).padStart(2, '0');
+            contador.textContent = `${numFormatado} / ${totalFormatado}`;
+        }
+    }
+
+    // Botão Próximo
+    if (btnProx) {
+        btnProx.addEventListener("click", () => {
+            indiceAtual = (indiceAtual + 1) % itens.length;
+            atualizarCarrossel();
+        });
+    }
+
+    // Botão Anterior
+    if (btnAnt) {
+        btnAnt.addEventListener("click", () => {
+            indiceAtual = (indiceAtual - 1 + itens.length) % itens.length;
+            atualizarCarrossel();
+        });
+    }
+
+    // Clique direto nas laterais para trazer o vídeo para o centro
+    track.addEventListener("click", (e) => {
+        const cardLateral = e.target.closest(".card-video-mural.lateral");
+        if (cardLateral) {
+            const indexOriginal = itens.findIndex(item => item === cardLateral);
+            if (indexOriginal !== -1) {
+                indiceAtual = indexOriginal;
+                atualizarCarrossel();
+            }
+        }
+    });
+
+    // Bloqueia menu de contexto (botão direito) em todos os vídeos
+    itens.forEach(item => {
+        const video = item.querySelector("video");
+        if (video) {
+            video.addEventListener("contextmenu", e => e.preventDefault());
+        }
+    });
+
+    // Inicializa o carrossel
+    atualizarCarrossel();
+});
