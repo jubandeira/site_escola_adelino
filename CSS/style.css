@@ -3921,3 +3921,7 @@ body.acess-contraste a {
 .checklist-progresso-info.completo {
   color: #065f46;
 }
+.video-legenda-sobreposta,
+.badge-destaque-video {
+    pointer-events: none;
+} 
