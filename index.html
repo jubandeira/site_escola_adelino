@@ -493,45 +493,224 @@
             </div>
         </section>
 
+        <section class="conquistas-mural-secao" id="conquistas">
+            <div class="conquistas-header">
+                <span class="conquistas-eyebrow">Nossa história em movimento</span>
+                <h2 class="conquistas-titulo">Conquistas, realizações e eventos</h2>
+            </div>
 
-        <section class="secao-conquistas" id="conquistas">
-            <div class="card-conquistas">
+            <!-- Carrossel Horizontal de 10 Fotos -->
+            <div class="conquistas-marquee" id="mosaico-conquistas">
+                <div class="conquistas-track">
 
-                <div class="conquistas-conteudo">
-                    <span class="tag-superior">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-                            <path d="M4 22h16"></path>
-                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
-                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
-                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
-                        </svg>
-                        CONQUISTAS DO ADELINO
-                    </span>
+                    <!-- GRUPO 1 (10 fotos em ritmo de 2 linhas e várias colunas) -->
+                    <div class="conquistas-track-grupo">
 
-                    <h2>Ideias de Alvorada chegando mais longe.</h2>
+                        <!-- Módulo A (4 fotos: 1 inteira vertical + 1 comprida em cima + 2 quadradinhas embaixo) -->
+                        <div class="conquistas-mosaico-2linhas">
+                            <article class="mosaico-card peca-inteira">
+                                <img src="./img/formatura6-adelino.jpg" alt="Formatura EJA">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Formatura EJA</p>
+                                </div>
+                            </article>
 
-                    <p>
-                        Cinema premiado, pesquisa reconhecida e estudantes ocupando novos espaços de aprendizagem.
-                    </p>
+                            <article class="mosaico-card peca-comprida-topo">
+                                <img src="./img/premio-rj.webp" alt="Premiação Rio de Janeiro">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Prêmio Melhor Filme</p>
+                                </div>
+                            </article>
 
-                    <a href="./HTML/conquistas.html" class="btn-conquistas">
-                        Conheça todas as conquistas
-                        <span aria-hidden="true">&rarr;</span>
-                    </a>
-                </div>
+                            <article class="mosaico-card peca-quadrada-esq">
+                                <img src="./img/laboratorio-informatica.webp" alt="Novo laboratório de informática">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Novo laboratório de informática</p>
+                                </div>
+                            </article>
 
-                <div class="conquistas-midia">
-                    <img src="./img/de-repente-15.jpg" alt="Estudantes no filme De Repente 15">
+                            <article class="mosaico-card peca-quadrada-dir">
+                                <img src="./img/pascoa-adelino.png" alt="Páscoa">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Páscoa</p>
+                                </div>
+                            </article>
+                        </div>
 
-                    <div class="midia-overlay">
-                        <span class="badge-premio">MELHOR FILME • 2025</span>
-                        <h3>De Repente 15</h3>
+                        <!-- Módulo B (4 fotos: variação com 1 comprida embaixo + 2 quadradinhas em cima + 1 inteira vertical) -->
+                        <div class="conquistas-mosaico-2linhas-alt">
+                            <article class="mosaico-card alt-quad-1">
+                                <img src="./img/padaria-adelino.jpg" alt="Curso de Padaria">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Curso de Padaria</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card alt-quad-2">
+                                <img src="./img/trote-eja.png" alt="Trote EJA">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Trote EJA</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card alt-comprida-baixo">
+                                <img src="./img/conquista-coletiva.jpeg" alt="Prêmio em Guaíba">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Prêmio em Guaíba</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card alt-inteira">
+                                <img src="./img/de-repente-15.jpg" alt="Curta premiado">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Filme premiado</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Módulo C (2 fotos extras para fechar 10 fotos diferentes sem espaço vazio) -->
+                        <div class="conquistas-mosaico-2linhas-par">
+                            <article class="mosaico-card par-inteira">
+                                <img src="./img/mostra-adelino.png" alt="Projetos de estudantes">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Mostra de curtas</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card par-dupla-1">
+                                <img src="./img/palestra-saude-mulher.png" alt="Palestra saúde da mulher">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Palestra saúde da mulher</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card par-dupla-2">
+                                <img src="./img/premio-ufrgs.png" alt="Prêmio UFRGS">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Prêmio UFRGS</p>
+                                </div>
+                            </article>
+                        </div>
+
                     </div>
-                </div>
 
+                    <!-- BLOCO 2 (cópia exata para o loop infinito contínuo) -->
+                    <div class="conquistas-track-grupo" aria-hidden="true">
+
+                        <!-- Módulo A -->
+                        <div class="conquistas-mosaico-2linhas">
+                            <article class="mosaico-card peca-inteira">
+                                <img src="./img/formatura6-adelino.jpg" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Formatura EJA</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card peca-comprida-topo">
+                                <img src="./img/premio-rj.webp" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Prêmio Melhor Filme</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card peca-quadrada-esq">
+                                <img src="./img/laboratorio-informatica.webp" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Novo laboratório de informática</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card peca-quadrada-dir">
+                                <img src="./img/pascoa-adelino.png" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Páscoa</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Módulo B -->
+                        <div class="conquistas-mosaico-2linhas-alt">
+                            <article class="mosaico-card alt-quad-1">
+                                <img src="./img/padaria-adelino.jpg" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Curso de Padaria</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card alt-quad-2">
+                                <img src="./img/trote-eja.png" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Trote EJA</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card alt-comprida-baixo">
+                                <img src="./img/conquista-coletiva.jpeg" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Prêmio em Guaíba</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card alt-inteira">
+                                <img src="./img/de-repente-15.jpg" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Filme premiado</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Módulo C -->
+                        <div class="conquistas-mosaico-2linhas-par">
+                            <article class="mosaico-card par-inteira">
+                                <img src="./img/mostra-adelino.png" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Mostra de curtas</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card par-dupla-1">
+                                <img src="./img/palestra-saude-mulher.png" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Palestra saúde da mulher</p>
+                                </div>
+                            </article>
+
+                            <article class="mosaico-card par-dupla-2">
+                                <img src="./img/premio-ufrgs.png" alt="">
+                                <div class="mosaico-overlay">
+                                    <p class="mosaico-legenda">Prêmio UFRGS</p>
+                                </div>
+                            </article>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Controles (Voltar, Pausar, Avançar) na parte de baixo -->
+            <div class="conquistas-controles" role="group" aria-label="Controles do mural de conquistas">
+                <button type="button" class="btn-controle-mosaico btn-navegar" aria-label="Voltar mosaico"
+                    onclick="navegarMosaicoConquistas(-1)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+
+                <button type="button" id="btn-toggle-conquistas" class="btn-controle-mosaico btn-pausar-mosaico"
+                    aria-pressed="false" onclick="alternarMosaicoConquistas(this)">
+                    <span class="icone-controle" aria-hidden="true">❚❚</span>
+                    <span class="texto-controle">Pausar</span>
+                </button>
+
+                <button type="button" class="btn-controle-mosaico btn-navegar" aria-label="Avançar mosaico"
+                    onclick="navegarMosaicoConquistas(1)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
             </div>
         </section>
         <div class="modal-curso-backdrop" id="modal-curso" aria-hidden="true">

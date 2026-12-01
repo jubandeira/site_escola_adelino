@@ -364,3 +364,79 @@ function tocarVideoDiretor(card) {
   video.controls = true;
   video.play();
 }
+// --- CONTROLES DO MOSAICO DE CONQUISTAS (VOLTAR / PAUSAR / AVANÇAR) ---
+let deslocamentoMosaico = 0;
+
+function obterLarguraCicloMosaico(track) {
+  const primeiroBloco = track.querySelector('.conquistas-mosaico');
+  const estilos = window.getComputedStyle(track);
+  const gap = parseFloat(estilos.gap || estilos.columnGap || 18);
+  return primeiroBloco ? primeiroBloco.offsetWidth + gap : 1200;
+}
+
+function alternarMosaicoConquistas(botao) {
+  const track = document.querySelector('#mosaico-conquistas .conquistas-track');
+  if (!track || !botao) return;
+
+  const estaPausado = track.classList.toggle('pausado-manual');
+  const icone = botao.querySelector('.icone-controle');
+  const texto = botao.querySelector('.texto-controle');
+
+  botao.setAttribute('aria-pressed', estaPausado ? 'true' : 'false');
+
+  if (estaPausado) {
+    // Congela a posição exata onde a animação automática estava antes de pausar
+    const matriz = new DOMMatrixReadOnly(window.getComputedStyle(track).transform);
+    deslocamentoMosaico = Math.abs(matriz.m41) || deslocamentoMosaico;
+    track.style.animation = 'none';
+    track.style.transform = `translateX(-${deslocamentoMosaico}px)`;
+
+    if (icone) icone.textContent = '▶';
+    if (texto) texto.textContent = 'Retomar';
+  } else {
+    track.classList.remove('passo-suave');
+    track.style.transform = '';
+    track.style.animation = '';
+    deslocamentoMosaico = 0;
+
+    if (icone) icone.textContent = '❚❚';
+    if (texto) texto.textContent = 'Pausar';
+  }
+}
+
+function navegarMosaicoConquistas(direcao) {
+  const track = document.querySelector('#mosaico-conquistas .conquistas-track');
+  const btnPausar = document.getElementById('btn-toggle-conquistas');
+  if (!track) return;
+
+  // Se estiver rodando no automático, pausa primeiro para não brigar com a animação CSS
+  if (!track.classList.contains('pausado-manual')) {
+    const matriz = new DOMMatrixReadOnly(window.getComputedStyle(track).transform);
+    deslocamentoMosaico = Math.abs(matriz.m41) || 0;
+    track.classList.add('pausado-manual');
+    track.style.animation = 'none';
+
+    if (btnPausar) {
+      btnPausar.setAttribute('aria-pressed', 'true');
+      const icone = btnPausar.querySelector('.icone-controle');
+      const texto = btnPausar.querySelector('.texto-controle');
+      if (icone) icone.textContent = '▶';
+      if (texto) texto.textContent = 'Retomar';
+    }
+  }
+
+  const passo = window.innerWidth <= 768 ? 220 : 320;
+  const larguraCiclo = obterLarguraCicloMosaico(track);
+
+  deslocamentoMosaico += direcao * passo;
+
+  // Dá a volta limpa nas extremidades do loop
+  if (deslocamentoMosaico >= larguraCiclo) {
+    deslocamentoMosaico -= larguraCiclo;
+  } else if (deslocamentoMosaico < 0) {
+    deslocamentoMosaico += larguraCiclo;
+  }
+
+  track.classList.add('passo-suave');
+  track.style.transform = `translateX(-${deslocamentoMosaico}px)`;
+}
