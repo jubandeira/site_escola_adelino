@@ -105,8 +105,29 @@ const minAjuste = -2; // Limite mínimo (-2px)
 const step = 2; // Cada clique muda 2 pixels
 
 if (toggleBtn && menuContainer) {
-  toggleBtn.addEventListener("click", () => {
-    menuContainer.classList.toggle("ativo");
+  toggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const aberto = menuContainer.classList.toggle("ativo");
+    toggleBtn.setAttribute("aria-expanded", String(aberto));
+  });
+
+  const painelAcess = menuContainer.querySelector(".painel-acessibilidade");
+  if (painelAcess) {
+    painelAcess.addEventListener("click", (e) => e.stopPropagation());
+  }
+
+  document.addEventListener("pointerdown", (e) => {
+    if (menuContainer.classList.contains("ativo") && !menuContainer.contains(e.target)) {
+      menuContainer.classList.remove("ativo");
+      toggleBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuContainer.classList.contains("ativo")) {
+      menuContainer.classList.remove("ativo");
+      toggleBtn.setAttribute("aria-expanded", "false");
+    }
   });
 }
 
