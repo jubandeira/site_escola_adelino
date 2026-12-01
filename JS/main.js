@@ -440,3 +440,107 @@ function navegarMosaicoConquistas(direcao) {
   track.classList.add('passo-suave');
   track.style.transform = `translateX(-${deslocamentoMosaico}px)`;
 }
+
+// --- 1. BARRA FININHA DE PROGRESSO DE LEITURA ---
+const barraProgresso = document.getElementById('barra-progresso-leitura');
+
+function atualizarBarraProgresso() {
+  if (!barraProgresso) return;
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const alturaTotal = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const percentual = alturaTotal > 0 ? (scrollTop / alturaTotal) * 100 : 0;
+  barraProgresso.style.width = `${Math.min(100, Math.max(0, percentual))}%`;
+}
+
+window.addEventListener('scroll', atualizarBarraProgresso, { passive: true });
+atualizarBarraProgresso();
+
+// --- 2. SALVAR CHECKLIST DE DOCUMENTOS NO NAVEGADOR ---
+const CHAVE_CHECKLIST_EJA = 'adelino_checklist_docs_v1';
+const checkboxesDocs = document.querySelectorAll('.eja-doc-check');
+const contadorDocs = document.getElementById('checklist-contador');
+
+function atualizarContadorChecklist() {
+  if (!contadorDocs || checkboxesDocs.length === 0) return;
+  const total = checkboxesDocs.length;
+  const marcados = Array.from(checkboxesDocs).filter((cb) => cb.checked).length;
+  const caixaInfo = contadorDocs.parentElement;
+
+  if (marcados === total) {
+    contadorDocs.textContent = `✓ Tudo pronto! Todos os ${total} documentos separados`;
+    if (caixaInfo) caixaInfo.classList.add('completo');
+  } else {
+    contadorDocs.textContent = `${marcados} de ${total} documentos separados`;
+    if (caixaInfo) caixaInfo.classList.remove('completo');
+  }
+}
+
+function carregarChecklistSalvo() {
+  if (checkboxesDocs.length === 0) return;
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE_CHECKLIST_EJA) || '[]');
+    checkboxesDocs.forEach((cb, index) => {
+      cb.checked = Boolean(salvo[index]);
+    });
+  } catch (e) {
+    // Ignora caso o navegador bloqueie armazenamento local
+  }
+  atualizarContadorChecklist();
+}
+
+function salvarChecklist() {
+  try {
+    const estado = Array.from(checkboxesDocs).map((cb) => cb.checked);
+    localStorage.setItem(CHAVE_CHECKLIST_EJA, JSON.stringify(estado));
+  } catch (e) {
+    // Ignora erro de armazenamento
+  }
+  atualizarContadorChecklist();
+}
+
+carregarChecklistSalvo();
+
+checkboxesDocs.forEach((checkbox) => {
+  checkbox.addEventListener('change', (event) => {
+    if (typeof tocarSomDocumento === 'function') {
+      tocarSomDocumento(event.target.checked);
+    }
+    salvarChecklist();
+  });
+});
+
+// --- 3. STATUS AUTOMÁTICO DA SECRETARIA ---
+function atualizarStatusSecretaria() {
+  const elStatus = document.getElementById('status-secretaria');
+  if (!elStatus) return;
+
+  const texto = elStatus.querySelector('.status-texto');
+  const agora = new Date();
+  const diaSemana = agora.getDay(); // 0 = Domingo, 1 = Segunda ... 6 = Sábado
+  const horaDecimal = agora.getHours() + agora.getMinutes() / 60;
+
+  // Horário de atendimento: Segunda a Sexta (1 a 5), das 08h00 às 21h00
+  const diaUtil = diaSemana >= 1 && diaSemana <= 5;
+  const dentroDoHorario = horaDecimal >= 8 && horaDecimal < 21;
+
+  elStatus.classList.remove('aberto', 'fechado');
+
+  if (diaUtil && dentroDoHorario) {
+    elStatus.classList.add('aberto');
+    if (texto) texto.textContent = 'Secretaria aberta agora • Atendimento até 21h';
+  } else {
+    elStatus.classList.add('fechado');
+    if (diaUtil && horaDecimal < 8) {
+      if (texto) texto.textContent = 'Secretaria fechada • Abre hoje às 08h';
+    } else if (diaSemana === 5 && horaDecimal >= 21) {
+      if (texto) texto.textContent = 'Secretaria fechada • Abre segunda às 08h';
+    } else if (diaSemana === 6 || diaSemana === 0) {
+      if (texto) texto.textContent = 'Secretaria fechada • Abre segunda às 08h';
+    } else {
+      if (texto) texto.textContent = 'Secretaria fechada • Abre amanhã às 08h';
+    }
+  }
+}
+
+atualizarStatusSecretaria();
+setInterval(atualizarStatusSecretaria, 60000);

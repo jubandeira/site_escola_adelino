@@ -915,7 +915,11 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eja-doc-check:checked ~ .checklist-caixa {
+  transform: scale(1.08);
 }
 
 .checklist-nome {
@@ -2594,6 +2598,39 @@ body {
   gap: 12px;
 }
 
+/* Ajuste visual apenas do selo de status dentro do .rodape */
+.rodape .status-secretaria {
+  margin-top: 14px;
+  padding: 6px 13px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: 100%;
+  border-radius: 999px;
+}
+
+.rodape .status-secretaria.fechado {
+  background-color: rgba(245, 194, 73, 0.08);
+  border: 1px solid rgba(245, 194, 73, 0.28);
+  color: #e2e8f0;
+}
+
+.rodape .status-secretaria.fechado .status-ponto {
+  background-color: #f5c249;
+  box-shadow: 0 0 0 3px rgba(245, 194, 73, 0.16);
+}
+
+.rodape .status-secretaria.aberto {
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: #ecfdf5;
+}
+
+.rodape .status-secretaria.aberto .status-ponto {
+  background-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+}
+
 #toggle-acessibilidade {
   position: relative;
   width: 54px;
@@ -3234,4 +3271,73 @@ body.acess-contraste a {
   .whatsapp-flutuante::after {
     display: none;
   }
+}
+/* --- 1. BARRA FININHA DE PROGRESSO NO TOPO --- */
+.barra-progresso-leitura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3.5px;
+  background: linear-gradient(90deg, #f5c249 0%, #ffe08a 100%);
+  z-index: 9999;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* --- 2. STATUS AUTOMÁTICO DA SECRETARIA --- */
+.status-secretaria {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background-color: rgba(25, 36, 68, 0.07);
+  color: #192444;
+  border: 1px solid rgba(25, 36, 68, 0.14);
+}
+
+.status-ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #9ca3af;
+  flex-shrink: 0;
+}
+
+/* Quando está em horário de atendimento */
+.status-secretaria.aberto {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.status-secretaria.aberto .status-ponto {
+  background-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+/* Quando está fora do horário */
+.status-secretaria.fechado {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.status-secretaria.fechado .status-ponto {
+  background-color: #f59e0b;
+}
+
+/* --- 3. CONTADOR DO CHECKLIST --- */
+.checklist-progresso-info {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #192444;
+}
+
+.checklist-progresso-info.completo {
+  color: #065f46;
 }

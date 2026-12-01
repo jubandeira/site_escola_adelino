@@ -15,6 +15,9 @@
 </head>
 
 <body id="inicio">
+    <!-- Barra fininha de progresso de leitura -->
+    <div class="barra-progresso-leitura" id="barra-progresso-leitura" aria-hidden="true"></div>
+
     <header class="header-principal">
 
         <div class="logo-container">
@@ -171,7 +174,6 @@
                                 <div class="checklist-barra-preenchimento" id="eja-barra-progresso"></div>
                             </div>
                         </div>
-
                         <div class="checklist-itens">
                             <label class="checklist-item">
                                 <input type="checkbox" class="eja-doc-check">
@@ -594,96 +596,7 @@
 
                     </div>
 
-                    <!-- BLOCO 2 (cópia exata para o loop infinito contínuo) -->
-                    <div class="conquistas-track-grupo" aria-hidden="true">
 
-                        <!-- Módulo A -->
-                        <div class="conquistas-mosaico-2linhas">
-                            <article class="mosaico-card peca-inteira">
-                                <img src="./img/formatura6-adelino.jpg" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Formatura EJA</p>
-                                </div>
-                            </article>
-
-                            <article class="mosaico-card peca-comprida-topo">
-                                <img src="./img/premio-rj.webp" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Prêmio Melhor Filme</p>
-                                </div>
-                            </article>
-
-                            <article class="mosaico-card peca-quadrada-esq">
-                                <img src="./img/laboratorio-informatica.webp" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Novo laboratório de informática</p>
-                                </div>
-                            </article>
-
-                            <article class="mosaico-card peca-quadrada-dir">
-                                <img src="./img/pascoa-adelino.png" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Páscoa</p>
-                                </div>
-                            </article>
-                        </div>
-
-                        <!-- Módulo B -->
-                        <div class="conquistas-mosaico-2linhas-alt">
-                            <article class="mosaico-card alt-quad-1">
-                                <img src="./img/padaria-adelino.jpg" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Curso de Padaria</p>
-                                </div>
-                            </article>
-
-                            <article class="mosaico-card alt-quad-2">
-                                <img src="./img/trote-eja.png" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Trote EJA</p>
-                                </div>
-                            </article>
-
-                            <article class="mosaico-card alt-comprida-baixo">
-                                <img src="./img/conquista-coletiva.jpeg" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Prêmio em Guaíba</p>
-                                </div>
-                            </article>
-
-                            <article class="mosaico-card alt-inteira">
-                                <img src="./img/de-repente-15.jpg" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Filme premiado</p>
-                                </div>
-                            </article>
-                        </div>
-
-                        <!-- Módulo C -->
-                        <div class="conquistas-mosaico-2linhas-par">
-                            <article class="mosaico-card par-inteira">
-                                <img src="./img/mostra-adelino.png" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Mostra de curtas</p>
-                                </div>
-                            </article>
-
-                            <article class="mosaico-card par-dupla-1">
-                                <img src="./img/palestra-saude-mulher.png" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Palestra saúde da mulher</p>
-                                </div>
-                            </article>
-
-                            <article class="mosaico-card par-dupla-2">
-                                <img src="./img/premio-ufrgs.png" alt="">
-                                <div class="mosaico-overlay">
-                                    <p class="mosaico-legenda">Prêmio UFRGS</p>
-                                </div>
-                            </article>
-                        </div>
-
-                    </div>
 
                 </div>
             </div>
@@ -827,6 +740,11 @@
                 <p class="marca-descricao">
                     EJA e cursos profissionalizantes gratuitos em Alvorada–RS. Compartilhe suas conquistas conosco.
                 </p>
+                <!-- Selo de Status Automático da Secretaria -->
+                <div class="status-secretaria" id="status-secretaria" aria-live="polite">
+                    <span class="status-ponto" aria-hidden="true"></span>
+                    <span class="status-texto">Verificando atendimento...</span>
+                </div>
             </div>
 
             <div class="rodape-coluna">
@@ -873,6 +791,7 @@
             <div class="rodape-inferior-container">
                 <span>&copy; 2026 Centro de Educação Adelino Ferreira Borba</span>
             </div>
+
     </footer>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <div class="menu-acessibilidade" id="menu-acessibilidade">
