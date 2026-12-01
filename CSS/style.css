@@ -4,6 +4,9 @@
   box-sizing: border-box;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   width: 100%;
@@ -2308,8 +2311,6 @@ body {
    SEÇÃO DESTAQUES & REPORTAGENS
    ========================================================================== */
 
-<<<<<<< HEAD
-=======
 .secao-destaques {
   padding: 64px 0 96px 0;
   background-color: #f8fafc;
@@ -2595,7 +2596,6 @@ body {
   }
 }
 
->>>>>>> 795957c335d72f64ee87b7dab7eb3972df47cb39
 /* --- SEÇÃO FORMATURA --- */
 .secao-formatura {
   background-color: #eef1f6;
