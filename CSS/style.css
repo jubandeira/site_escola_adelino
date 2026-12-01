@@ -4,9 +4,6 @@
   box-sizing: border-box;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
-html {
-  scroll-behavior: smooth;
-}
 
 body {
   width: 100%;
@@ -2645,8 +2642,6 @@ body {
    SEÇÃO "SEMPRE EM MOVIMENTO" (ESTILO COVERFLOW + BLOCOS INFERIORES)
    ========================================================================== */
 
-<<<<<<< HEAD
-=======
 .secao-movimento {
   padding: 80px 0;
   background-color: #0e1629; /* Azul-marinho profundo de fundo */
@@ -2943,7 +2938,6 @@ body {
     grid-template-columns: 1fr;
   }
 }
->>>>>>> a7322a494089d7ca6336d69c0a4e7dc496c722e2
 /* --- SEÇÃO FORMATURA --- */
 .secao-formatura {
   background-color: #eef1f6;
