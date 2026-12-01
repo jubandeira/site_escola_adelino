@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-
+})
 // Carrossel de slides da formatura
 const slides = document.querySelectorAll('.carrossel-formatura .slide');
 const indicadores = document.querySelectorAll('.carrossel-formatura .indicador');
