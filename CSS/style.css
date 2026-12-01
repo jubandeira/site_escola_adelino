@@ -2350,10 +2350,294 @@ body {
     align-items: start;
   }
 }
+/* ==========================================================================
+   SEÇÃO DESTAQUES & REPORTAGENS
+   ========================================================================== */
 
-/* Responsivo para celulares (empilha as colunas de links
+.secao-destaques {
+  padding: 64px 0 96px 0;
+  background-color: #f8fafc;
+  color: #141e36;
+}
 
+/* Espaçamento lateral para não grudar nos cantos */
+.destaques-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
 
+/* Transição elegante do cabeçalho com linha divisória */
+.destaques-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(20, 30, 54, 0.08);
+}
+
+.destaques-header-esq {
+  max-width: 480px;
+}
+
+.subtitulo-destaques {
+  display: inline-block;
+  color: #233f64;
+  background-color: rgba(35, 63, 100, 0.08);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.destaques-header-esq h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #141e36;
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.destaques-header-dir {
+  color: #4f5d78;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 420px;
+  margin: 0;
+}
+
+/* Layout dos Cards */
+.destaques-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Base dos Cards (Todos iguaizinhos, sem elevação fixa) */
+.card-destaque {
+  border-radius: 20px;
+  padding: 32px 28px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: none !important; /* Garante que nenhum comece fora do lugar */
+}
+
+/* Efeito Hover Padronizado para TODOS os cards (Sobem apenas 8px) */
+.card-destaque:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 0 20px 40px rgba(14, 22, 41, 0.18) !important;
+}
+
+/* Topo do Card */
+.card-capa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.card-categoria {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.card-icone-circulo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Conteúdo */
+.card-numero-grande {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+  opacity: 0.35;
+}
+
+.card-destaque h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 12px 0;
+}
+
+.card-destaque p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 24px 0;
+  flex-grow: 1;
+}
+
+/* Link */
+.card-fonte-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card-fonte-link span:last-child {
+  font-size: 1.1rem;
+  transition: transform 0.2s ease;
+}
+
+.card-fonte-link:hover span:last-child {
+  transform: translateX(5px);
+}
+
+/* ==========================================================================
+   VARIAÇÕES DE CORES DOS AZUIS
+   ========================================================================== */
+
+/* 1. Card Azul Escuro (Marinho) */
+.card-escuro {
+  background-color: #141e36;
+  color: #ffffff;
+  border-top: 4px solid #1f2e52;
+  box-shadow: 0 10px 30px rgba(20, 30, 54, 0.08);
+}
+
+.card-escuro .card-categoria {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.card-escuro .card-icone-circulo {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.card-escuro p {
+  color: #b0c4de;
+}
+
+.card-escuro .card-fonte-link {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* 2. Card Azul Intermediário */
+.card-medio {
+  background-color: #233f64;
+  color: #ffffff;
+  border-top: 4px solid #365a8c;
+  box-shadow: 0 10px 30px rgba(35, 63, 100, 0.08);
+}
+
+.card-medio .card-categoria {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.card-medio .card-icone-circulo {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.card-medio p {
+  color: #d1dcff;
+}
+
+.card-medio .card-fonte-link {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* 3. Card Azul Mais Claro */
+.card-azul-claro {
+  background-color: #4370b3;
+  color: #ffffff;
+  border-top: 4px solid #4a6f9f;
+  box-shadow: 0 10px 30px rgba(48, 76, 117, 0.1);
+}
+
+.card-azul-claro .card-categoria {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.card-azul-claro .card-icone-circulo {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.card-azul-claro p {
+  color: #e2ebf8;
+}
+
+.card-azul-claro .card-fonte-link {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .destaques-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .destaques-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .destaques-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .destaques-container {
+    padding: 0 16px;
+  }
+
+  .secao-destaques {
+    padding: 40px 0 60px 0;
+  }
+
+  .card-destaque {
+    padding: 24px 20px;
+  }
+}
 
 /* --- SEÇÃO FORMATURA --- */
 .secao-formatura {
