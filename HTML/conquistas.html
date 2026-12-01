@@ -326,138 +326,108 @@
             <section class="secao-movimento">
                 <div class="conquistas-container">
 
+                    <!-- Cabeçalho da Seção -->
                     <div class="movimento-header">
                         <div class="movimento-header-esq">
                             <span class="subtitulo-movimento">AGORA NA ESCOLA</span>
                             <h2>Sempre em movimento.</h2>
                         </div>
                         <p class="movimento-header-dir">
-                            Um mural simples para acompanhar projetos, novidades e momentos importantes da comunidade
-                            escolar.
+                            Um mural para acompanhar projetos, novidades e momentos importantes da comunidade escolar.
                         </p>
                     </div>
 
-                    <div class="movimento-grid">
+                    <!-- Carrossel de Vídeos (Estilo Destaque Central) -->
+                    <div class="movimento-carrossel-wrapper">
+                        <div class="movimento-track" id="listaVideosMural">
 
-                        <div class="card-movimento-videos">
-
-                            <div class="videos-topo">
-                                <div class="videos-badge">
-                                    <span class="icone-video-mini" aria-hidden="true">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                                        </svg>
-                                    </span>
-                                    <span>REGISTROS EM VÍDEO</span>
+                            <!-- Vídeo 1 (Lateral Esquerda) -->
+                            <div class="card-video-mural lateral">
+                                <div class="video-frame">
+                                    <video src="../video-adelino.mp4" preload="metadata"></video>
+                                    <div class="video-overlay-click"></div>
                                 </div>
-
-                                <div class="videos-nav">
-                                    <span class="videos-contador" id="contadorVideosMural">01 / 03</span>
-                                    <button type="button" class="btn-video-mural" id="btnAntVideoMural"
-                                        aria-label="Vídeo anterior">&larr;</button>
-                                    <button type="button" class="btn-video-mural" id="btnProxVideoMural"
-                                        aria-label="Próximo vídeo">&rarr;</button>
+                                <div class="video-legenda">
+                                    <span class="video-data">PROJETO PRIMEIRA TELA</span>
+                                    <h3>Alvorada é referência no cinema estudantil</h3>
                                 </div>
                             </div>
 
-                            <div class="videos-lista" id="listaVideosMural">
-
-                                <div class="video-mural-item ativo">
-                                    <div class="video-frame">
-                                        <video src="../video-guaiba.mp4" controls preload="metadata">
-                                            Seu navegador não suporta vídeos.
-                                        </video>
-                                    </div>
-                                    <div class="video-legenda">
-                                        <span class="video-data">MAIO DE 2026 &bull; FESTIVAL DE GUAÍBA</span>
-                                        <h3>Projeto Destaque no Festival de Cinema</h3>
-                                        <p>Com 5 filmes selecionados para a mostra competitiva e coordenação do prof.
-                                            Adailton Moreira, o Projeto Primeira Tela conquistou o prêmio Projeto
-                                            Destaque representando a educação pública de Alvorada.</p>
-                                    </div>
+                            <!-- Vídeo 2 (CENTRAL / DESTAQUE) -->
+                            <div class="card-video-mural central ativo">
+                                <div class="video-frame">
+                                    <video src="../video-guaiba.mp4" controls preload="metadata"></video>
+                                    <div class="badge-destaque-video">DESTAQUE</div>
                                 </div>
-
-                                <div class="video-mural-item">
-                                    <div class="video-frame">
-                                        <video src="../video-adelino.mp4" controls preload="metadata">
-                                            Seu navegador não suporta vídeos.
-                                        </video>
-                                    </div>
-                                    <div class="video-legenda">
-                                        <span class="video-data">PROJETO PRIMEIRA TELA &bull; AUDIOVISUAL</span>
-                                        <h3>Alvorada é referência no cinema estudantil</h3>
-                                        <p>Desenvolvido no Adelino Borba, o projeto transforma a sala de aula em espaço
-                                            de criação — revelando talentos que brilharam no Festival Internacional de
-                                            Cinema Estudantil de Guaíba.</p>
-                                    </div>
+                                <div class="video-legenda">
+                                    <span class="video-data">MAIO DE 2026 &bull; FESTIVAL DE GUAÍBA</span>
+                                    <h3>Projeto Destaque no Festival de Cinema</h3>
+                                    <p>Com 5 filmes selecionados para a mostra competitiva e coordenação do prof.
+                                        Adailton Moreira, o Projeto Primeira Tela conquistou o prêmio Projeto Destaque
+                                        representando a educação pública de Alvorada.</p>
                                 </div>
-
-                                <div class="video-mural-item">
-                                    <div class="video-frame">
-                                        <video src="../video-mostra.mp4" controls preload="metadata">
-                                            Seu navegador não suporta vídeos.
-                                        </video>
-                                    </div>
-                                    <div class="video-legenda">
-                                        <span class="video-data">PROJETOS &bull; VIVÊNCIAS</span>
-                                        <h3>Mostras, oficinas e atividades coletivas</h3>
-                                        <p>Momentos que aproximam a sala de aula da realidade e da criatividade de
-                                            Alvorada.</p>
-                                    </div>
-                                </div>
-
                             </div>
-                        </div>
 
-                        <div class="movimento-coluna-direita">
-
-                            <article class="card-movimento-escuro">
-                                <div class="card-escuro-topo">
-                                    <span class="card-escuro-icone" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path
-                                                d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
-                                            </path>
-                                            <circle cx="12" cy="13" r="3"></circle>
-                                        </svg>
-                                    </span>
-                                    <span class="card-escuro-status">ATUALIZAÇÃO CONTÍNUA</span>
+                            <!-- Vídeo 3 (Lateral Direita) -->
+                            <div class="card-video-mural lateral">
+                                <div class="video-frame">
+                                    <video src="../video-mostra.mp4" preload="metadata"></video>
+                                    <div class="video-overlay-click"></div>
                                 </div>
-
-                                <span class="card-escuro-tag">AUDIOVISUAL</span>
-                                <h3>Curtas e documentários ganham uma nova vitrine</h3>
-                                <p>
-                                    As produções realizadas na escola podem ser encontradas em um só lugar, facilitando
-                                    o acesso de estudantes, famílias e de toda a comunidade.
-                                </p>
-                            </article>
-
-                            <article class="card-movimento-escuro">
-                                <div class="card-escuro-topo">
-                                    <span class="card-escuro-icone" aria-hidden="true">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path
-                                                d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z">
-                                            </path>
-                                        </svg>
-                                    </span>
-                                    <span class="card-escuro-status">EM MOVIMENTO</span>
+                                <div class="video-legenda">
+                                    <span class="video-data">PROJETOS &bull; VIVÊNCIAS</span>
+                                    <h3>Mostras, oficinas e atividades coletivas</h3>
                                 </div>
-
-                                <span class="card-escuro-tag">PROJETOS</span>
-                                <h3>Pesquisa e criatividade atravessam os muros da escola</h3>
-                                <p>
-                                    A participação em mostras, festivais e eventos científicos amplia a troca de
-                                    experiências e aproxima os trabalhos dos estudantes de novos públicos.
-                                </p>
-                            </article>
+                            </div>
 
                         </div>
 
+                        <!-- Navegação Centralizada -->
+                        <div class="movimento-controles">
+                            <button type="button" class="btn-video-mural" id="btnAntVideoMural"
+                                aria-label="Vídeo anterior">&larr;</button>
+                            <span class="videos-contador" id="contadorVideosMural">02 / 03</span>
+                            <button type="button" class="btn-video-mural" id="btnProxVideoMural"
+                                aria-label="Próximo vídeo">&rarr;</button>
+                        </div>
+                    </div>
+
+                    <!-- Dois Blocos Informativos Abaixo (Lado a Lado) -->
+                    <div class="movimento-grid-inferior">
+                        <article class="card-movimento-escuro">
+                            <div class="card-escuro-topo">
+                                <span class="card-escuro-icone" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
+                                        </path>
+                                        <circle cx="12" cy="13" r="3"></circle>
+                                    </svg>
+                                </span>
+                                <span class="card-escuro-status">AUDIOVISUAL</span>
+                            </div>
+                            <h3>Curtas e documentários em nova vitrine</h3>
+                            <p>As produções da escola reunidas em um só lugar para fácil acesso de toda a comunidade.
+                            </p>
+                        </article>
+
+                        <article class="card-movimento-escuro">
+                            <div class="card-escuro-topo">
+                                <span class="card-escuro-icone" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span class="card-escuro-status">PROJETOS</span>
+                            </div>
+                            <h3>Pesquisa e criatividade além dos muros</h3>
+                            <p>Participação em mostras e festivais que aproximam os trabalhos dos estudantes de novos
+                                públicos.</p>
+                        </article>
                     </div>
 
                 </div>
