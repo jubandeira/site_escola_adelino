@@ -3220,8 +3220,16 @@ body {
   flex-direction: column-reverse;
   align-items: flex-end;
   gap: 12px;
+  pointer-events: none; /* Faz a caixa vazia deixar o toque passar */
 }
 
+#toggle-acessibilidade {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  pointer-events: auto; /* Mantém apenas a bolinha clicável */
+  /* ...mantenha o restante das propriedades que já estão aqui... */
+}
 /* Ajuste visual apenas do selo de status dentro do .rodape */
 .rodape .status-secretaria {
   margin-top: 14px;
