@@ -57,6 +57,39 @@ indicadores.forEach((indicador, index) => {
   indicador.addEventListener("click", () => {
     mostrarSlide(index);
   });
+  const carrosselFormatura = document.querySelector(".carrossel-formatura");
+
+if (carrosselFormatura) {
+  let toqueInicioX = 0;
+  let toqueInicioY = 0;
+
+  carrosselFormatura.addEventListener(
+    "touchstart",
+    (e) => {
+      toqueInicioX = e.changedTouches[0].screenX;
+      toqueInicioY = e.changedTouches[0].screenY;
+    },
+    { passive: true }
+  );
+
+  carrosselFormatura.addEventListener(
+    "touchend",
+    (e) => {
+      const diffX = toqueInicioX - e.changedTouches[0].screenX;
+      const diffY = toqueInicioY - e.changedTouches[0].screenY;
+
+      // Só troca o slide se o movimento horizontal for maior que o vertical e passar de 40px
+      if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+        if (diffX > 0) {
+          mostrarSlide(slideAtual + 1); // Arrastou para a esquerda -> próxima foto
+        } else {
+          mostrarSlide(slideAtual - 1); // Arrastou para a direita -> foto anterior
+        }
+      }
+    },
+    { passive: true }
+  );
+}
 });
 
 // Botão de Acessibilidade e Fontes (Direto nos elementos)
