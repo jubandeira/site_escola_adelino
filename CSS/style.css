@@ -4024,4 +4024,7 @@ body.acess-contraste a {
 .badge-destaque-video {
     pointer-events: none;
 } 
-
+.carrossel-formatura {
+  touch-action: pan-y;
+  user-select: none;
+}
