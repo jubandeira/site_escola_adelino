@@ -2965,6 +2965,39 @@ body {
   margin: 0;
 }
 
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .diferenciais-section .card,
+  .diferenciais-section .card:hover,
+  .diferenciais-section .card:active,
+  .container-diferenciais .card,
+  .container-diferenciais .card:hover,
+  .container-diferenciais .card:active {
+    transform: none !important;
+    border-top-color: #f5c249 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 10px 25px rgba(25, 36, 68, 0.06) !important;
+    cursor: default !important;
+    pointer-events: none;
+  }
+
+  .movimento-grid-inferior .card-movimento-escuro,
+  .movimento-grid-inferior .card-movimento-escuro:hover,
+  .movimento-grid-inferior .card-movimento-escuro:active {
+    transform: none !important;
+    cursor: default !important;
+    transition: none !important;
+    pointer-events: none;
+  }
+
+  .conheca-destaques .destaque-item,
+  .conheca-destaques .destaque-item:hover,
+  .conheca-destaques .destaque-item:active {
+    transform: none !important;
+    cursor: default !important;
+    transition: none !important;
+    pointer-events: none;
+  }
+}
 /* Responsividade */
 @media (max-width: 920px) {
   .movimento-track {
