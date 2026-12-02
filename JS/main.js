@@ -562,7 +562,11 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!track) return;
 
   const itens = Array.from(track.querySelectorAll(".card-video-mural"));
+  const btnAnt = document.getElementById("btnAntVideoMural");
+  const btnProx = document.getElementById("btnProxVideoMural");
   const contador = document.getElementById("contadorVideosMural");
+
+  if (!itens.length) return;
 
   let indiceAtual = 1; // Começa no segundo item (índice 1)
   let timerTransicaoVideo = null;
@@ -625,13 +629,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function trocarVideoComTransicao(direcao, atualizarEstado) {
-    const frameCentral = document.querySelector(
+  function trocarVideoComTransicao(direcao) {
+    const frameCentral = track.querySelector(
       ".card-video-mural.central .video-frame"
     );
 
     if (!frameCentral) {
-      atualizarEstado();
+      atualizarCarrossel();
       return;
     }
 
@@ -641,10 +645,69 @@ document.addEventListener("DOMContentLoaded", function () {
     frameCentral.classList.add(classeSaida);
 
     timerTransicaoVideo = setTimeout(() => {
-      atualizarEstado();
+      atualizarCarrossel();
       frameCentral.classList.remove("saindo-esq", "saindo-dir");
     }, 150);
   }
+
+  // Clique na seta direita (Próximo)
+  if (btnProx) {
+    btnProx.addEventListener("click", () => {
+      indiceAtual = (indiceAtual + 1) % itens.length;
+      trocarVideoComTransicao(1);
+    });
+  }
+
+  // Clique na seta esquerda (Anterior)
+  if (btnAnt) {
+    btnAnt.addEventListener("click", () => {
+      indiceAtual = (indiceAtual - 1 + itens.length) % itens.length;
+      trocarVideoComTransicao(-1);
+    });
+  }
+
+  // Clique nos vídeos laterais traz para o centro
+  track.addEventListener("click", (e) => {
+    const cardLateral = e.target.closest(".card-video-mural.lateral");
+    if (cardLateral) {
+      const indexOriginal = itens.indexOf(cardLateral);
+      if (indexOriginal !== -1) {
+        const direcao = indexOriginal > indiceAtual ? 1 : -1;
+        indiceAtual = indexOriginal;
+        trocarVideoComTransicao(direcao);
+      }
+    }
+  });
+
+  // Arrastar com o dedo (Swipe) no celular
+  let toqueInicioX = 0;
+
+  track.addEventListener(
+    "touchstart",
+    (e) => {
+      toqueInicioX = e.changedTouches[0].screenX;
+    },
+    { passive: true }
+  );
+
+  track.addEventListener(
+    "touchend",
+    (e) => {
+      const toqueFimX = e.changedTouches[0].screenX;
+      const diferenca = toqueInicioX - toqueFimX;
+
+      if (Math.abs(diferenca) > 40) {
+        if (diferenca > 0) {
+          indiceAtual = (indiceAtual + 1) % itens.length;
+          trocarVideoComTransicao(1);
+        } else {
+          indiceAtual = (indiceAtual - 1 + itens.length) % itens.length;
+          trocarVideoComTransicao(-1);
+        }
+      }
+    },
+    { passive: true }
+  );
 
   // Bloqueia menu de contexto (botão direito) em todos os vídeos
   itens.forEach((item) => {
@@ -656,8 +719,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Inicializa o carrossel
   atualizarCarrossel();
-
-  // Deixa os helpers acessíveis se o HTML chamar via onclick
-  window.trocarVideoComTransicao = trocarVideoComTransicao;
-  window.atualizarCarrosselMural = atualizarCarrossel;
 });
