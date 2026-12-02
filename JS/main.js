@@ -425,49 +425,49 @@ elementosAnimados.forEach((el) => {
 
 // --- CHECKLIST INTERATIVO DE DOCUMENTOS (EJA) ---
 
-const checksEja = document.querySelectorAll(".eja-doc-check");
+// const checksEja = document.querySelectorAll(".eja-doc-check");
 
-const contadorEja = document.getElementById("eja-progresso-contador");
+// const contadorEja = document.getElementById("eja-progresso-contador");
 
-const barraEja = document.getElementById("eja-barra-progresso");
+// const barraEja = document.getElementById("eja-barra-progresso");
 
-if (checksEja.length && contadorEja && barraEja) {
-  const totalDocs = checksEja.length;
+// if (checksEja.length && contadorEja && barraEja) {
+//   const totalDocs = checksEja.length;
 
-  function atualizarChecklistEja() {
-    let marcados = 0;
+//   function atualizarChecklistEja() {
+//     let marcados = 0;
 
-    checksEja.forEach((checkbox) => {
-      const cardItem = checkbox.closest(".checklist-item");
+//     checksEja.forEach((checkbox) => {
+//       const cardItem = checkbox.closest(".checklist-item");
 
-      if (checkbox.checked) {
-        marcados++;
+//       if (checkbox.checked) {
+//         marcados++;
 
-        if (cardItem) cardItem.classList.add("marcado");
-      } else {
-        if (cardItem) cardItem.classList.remove("marcado");
-      }
-    });
+//         if (cardItem) cardItem.classList.add("marcado");
+//       } else {
+//         if (cardItem) cardItem.classList.remove("marcado");
+//       }
+//     });
 
-    const porcentagem = (marcados / totalDocs) * 100;
+//     const porcentagem = (marcados / totalDocs) * 100;
 
-    barraEja.style.width = `${porcentagem}%`;
+//     barraEja.style.width = `${porcentagem}%`;
 
-    if (marcados === totalDocs) {
-      contadorEja.textContent = `${marcados} de ${totalDocs} separados • Tudo pronto!`;
+//     if (marcados === totalDocs) {
+//       contadorEja.textContent = `${marcados} de ${totalDocs} separados • Tudo pronto!`;
 
-      barraEja.classList.add("completo");
-    } else {
-      contadorEja.textContent = `${marcados} de ${totalDocs} separados`;
+//       barraEja.classList.add("completo");
+//     } else {
+//       contadorEja.textContent = `${marcados} de ${totalDocs} separados`;
 
-      barraEja.classList.remove("completo");
-    }
-  }
+//       barraEja.classList.remove("completo");
+//     }
+//   }
 
-  checksEja.forEach((checkbox) => {
-    checkbox.addEventListener("change", atualizarChecklistEja);
-  });
-}
+//   checksEja.forEach((checkbox) => {
+//     checkbox.addEventListener("change", atualizarChecklistEja);
+//   });
+// }
 
 function tocarVideoDiretor(card) {
   const video = document.getElementById("video-diretor");
@@ -486,12 +486,9 @@ function tocarVideoDiretor(card) {
 let deslocamentoMosaico = 0;
 
 function obterLarguraCicloMosaico(track) {
-  const primeiroBloco = track.querySelector(".conquistas-mosaico");
-
+  const primeiroBloco = track.querySelector(".conquistas-track-grupo");
   const estilos = window.getComputedStyle(track);
-
-  const gap = parseFloat(estilos.gap || estilos.columnGap || 18);
-
+  const gap = parseFloat(estilos.gap || estilos.columnGap || 22);
   return primeiroBloco ? primeiroBloco.offsetWidth + gap : 1200;
 }
 
@@ -615,30 +612,99 @@ atualizarBarraProgresso();
 
 // --- 2. SALVAR CHECKLIST DE DOCUMENTOS NO NAVEGADOR ---
 
+// const CHAVE_CHECKLIST_EJA = "adelino_checklist_docs_v1";
+
+// const checkboxesDocs = document.querySelectorAll(".eja-doc-check");
+
+// const contadorDocs = document.getElementById("checklist-contador");
+
+// function atualizarContadorChecklist() {
+//   if (!contadorDocs || checkboxesDocs.length === 0) return;
+
+//   const total = checkboxesDocs.length;
+
+//   const marcados = Array.from(checkboxesDocs).filter((cb) => cb.checked).length;
+
+//   const caixaInfo = contadorDocs.parentElement;
+
+//   if (marcados === total) {
+//     contadorDocs.textContent = `✓ Tudo pronto! Todos os ${total} documentos separados`;
+
+//     if (caixaInfo) caixaInfo.classList.add("completo");
+//   } else {
+//     contadorDocs.textContent = `${marcados} de ${total} documentos separados`;
+
+//     if (caixaInfo) caixaInfo.classList.remove("completo");
+//   }
+// }
+// --- CHECKLIST INTERATIVO DE DOCUMENTOS (EJA) ---
 const CHAVE_CHECKLIST_EJA = "adelino_checklist_docs_v1";
+const checksEja = document.querySelectorAll(".eja-doc-check");
+const contadorEja = document.getElementById("eja-progresso-contador");
+const barraEja = document.getElementById("eja-barra-progresso");
 
-const checkboxesDocs = document.querySelectorAll(".eja-doc-check");
+if (checksEja.length) {
+  const totalDocs = checksEja.length;
 
-const contadorDocs = document.getElementById("checklist-contador");
+  function atualizarVisualChecklistEja() {
+    let marcados = 0;
 
-function atualizarContadorChecklist() {
-  if (!contadorDocs || checkboxesDocs.length === 0) return;
+    checksEja.forEach((checkbox) => {
+      const cardItem = checkbox.closest(".checklist-item");
+      if (checkbox.checked) {
+        marcados++;
+        if (cardItem) cardItem.classList.add("marcado");
+      } else {
+        if (cardItem) cardItem.classList.remove("marcado");
+      }
+    });
 
-  const total = checkboxesDocs.length;
+    if (barraEja) {
+      const porcentagem = (marcados / totalDocs) * 100;
+      barraEja.style.width = `${porcentagem}%`;
+      barraEja.classList.toggle("completo", marcados === totalDocs);
+    }
 
-  const marcados = Array.from(checkboxesDocs).filter((cb) => cb.checked).length;
-
-  const caixaInfo = contadorDocs.parentElement;
-
-  if (marcados === total) {
-    contadorDocs.textContent = `✓ Tudo pronto! Todos os ${total} documentos separados`;
-
-    if (caixaInfo) caixaInfo.classList.add("completo");
-  } else {
-    contadorDocs.textContent = `${marcados} de ${total} documentos separados`;
-
-    if (caixaInfo) caixaInfo.classList.remove("completo");
+    if (contadorEja) {
+      contadorEja.textContent =
+        marcados === totalDocs
+          ? `${marcados} de ${totalDocs} separados • Tudo pronto!`
+          : `${marcados} de ${totalDocs} separados`;
+    }
   }
+
+  function salvarChecklistEja() {
+    try {
+      const estado = Array.from(checksEja).map((cb) => cb.checked);
+      localStorage.setItem(CHAVE_CHECKLIST_EJA, JSON.stringify(estado));
+    } catch (e) {
+      // Ignora caso o navegador bloqueie localStorage
+    }
+  }
+
+  function carregarChecklistEja() {
+    try {
+      const salvo = JSON.parse(localStorage.getItem(CHAVE_CHECKLIST_EJA) || "[]");
+      checksEja.forEach((cb, index) => {
+        cb.checked = Boolean(salvo[index]);
+      });
+    } catch (e) {
+      // Ignora caso o navegador bloqueie localStorage
+    }
+    atualizarVisualChecklistEja();
+  }
+
+  carregarChecklistEja();
+
+  checksEja.forEach((checkbox) => {
+    checkbox.addEventListener("change", (event) => {
+      if (typeof tocarSomDocumento === "function") {
+        tocarSomDocumento(event.target.checked);
+      }
+      atualizarVisualChecklistEja();
+      salvarChecklistEja();
+    });
+  });
 }
 
 function carregarChecklistSalvo() {
@@ -743,129 +809,84 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let indiceAtual = 1; // Começa no segundo item (índice 1)
 
-  function atualizarCarrossel() {
-    const prevIndex = (indiceAtual - 1 + itens.length) % itens.length;
-    const nextIndex = (indiceAtual + 1) % itens.length;
+let timerTransicaoVideo = null;
 
-    itens.forEach((item, index) => {
-        const video = item.querySelector("video");
-        const overlay = item.querySelector(".video-overlay-click");
+function atualizarCarrossel() {
+  const prevIndex = (indiceAtual - 1 + itens.length) % itens.length;
+  const nextIndex = (indiceAtual + 1) % itens.length;
 
-        // Remove classes antigas
-        item.classList.remove("central", "lateral", "ativo", "pos-esq", "pos-dir");
+  itens.forEach((item, index) => {
+    const video = item.querySelector("video");
+    const overlay = item.querySelector(".video-overlay-click");
 
-        if (index === indiceAtual) {
-            // Vídeo Central (Com controles de play/pause ativos)
-            item.classList.add("central", "ativo");
-            item.style.display = "flex";
-            item.style.order = "2";
-            if (overlay) overlay.style.display = "none"; // Libera o clique no vídeo
-            if (video) {
-                video.controls = true;
-                video.setAttribute("controlsList", "nofullscreen nodownload");
-                // Se quiser que ele dê play sozinho assim que clicar na seta, descomente a linha abaixo:
-                // video.play().catch(() => {});
-            }
-            if (video) {
-              if (video.readyState === 0) video.load();
-              video.controls = true;
-              video.setAttribute("controlsList", "nofullscreen nodownload");
-          }
-        } else if (index === prevIndex) {
-            // Vídeo da Esquerda
-            item.classList.add("lateral", "pos-esq");
-            item.style.display = "flex";
-            item.style.order = "1";
-            if (overlay) overlay.style.display = "block";
-            if (video) {
-                video.pause();
-                video.currentTime = 0;
-                video.controls = false;
-            }
-        } else if (index === nextIndex) {
-            // Vídeo da Direita
-            item.classList.add("lateral", "pos-dir");
-            item.style.display = "flex";
-            item.style.order = "3";
-            if (overlay) overlay.style.display = "block";
-            if (video) {
-                video.pause();
-                video.currentTime = 0;
-                video.controls = false;
-            }
-        } else {
-            // Esconde os demais
-            item.style.display = "none";
-            if (overlay) overlay.style.display = "block";
-            if (video) {
-                video.pause();
-                video.currentTime = 0;
-                video.controls = false;
-            }
-        }
-    });
+    item.classList.remove("central", "lateral", "ativo", "pos-esq", "pos-dir");
 
-    // Atualiza o contador (ex: 02 / 03)
-    if (contador) {
-        const numFormatado = String(indiceAtual + 1).padStart(2, '0');
-        const totalFormatado = String(itens.length).padStart(2, '0');
-        contador.textContent = `${numFormatado} / ${totalFormatado}`;
-    }
-}
-// Botão Próximo
-  if (btnProx) {
-    btnProx.addEventListener("click", () => {
-      indiceAtual = (indiceAtual + 1) % itens.length;
-      trocarVideoComTransicao(1, atualizarCarrossel);
-    });
-  }
-
-  // Botão Anterior
-  if (btnAnt) {
-    btnAnt.addEventListener("click", () => {
-      indiceAtual = (indiceAtual - 1 + itens.length) % itens.length;
-      trocarVideoComTransicao(-1, atualizarCarrossel);
-    });
-  }
-
-  // Suporte para arrastar com o dedo (Swipe) no celular
-  let toqueInicioX = 0;
-
-  track.addEventListener("touchstart", (e) => {
-    toqueInicioX = e.changedTouches[0].screenX;
-  }, { passive: true });
-
-  track.addEventListener("touchend", (e) => {
-    const toqueFimX = e.changedTouches[0].screenX;
-    const diferenca = toqueInicioX - toqueFimX;
-
-    if (Math.abs(diferenca) > 40) {
-      if (diferenca > 0) {
-        // Arrastou para a esquerda -> Próximo vídeo
-        indiceAtual = (indiceAtual + 1) % itens.length;
-        trocarVideoComTransicao(1, atualizarCarrossel);
-      } else {
-        // Arrastou para a direita -> Vídeo anterior
-        indiceAtual = (indiceAtual - 1 + itens.length) % itens.length;
-        trocarVideoComTransicao(-1, atualizarCarrossel);
+    if (index === indiceAtual) {
+      item.classList.add("central", "ativo");
+      item.style.display = "flex";
+      item.style.order = "2";
+      if (overlay) overlay.style.display = "none";
+      if (video) {
+        if (video.readyState === 0) video.load();
+        video.controls = true;
+        video.setAttribute("controlsList", "nofullscreen nodownload");
       }
-    }
-  }, { passive: true });
-
-  // Clique direto nas laterais para trazer o vídeo para o centro
-  track.addEventListener("click", (e) => {
-    const cardLateral = e.target.closest(".card-video-mural.lateral");
-
-    if (cardLateral) {
-      const indexOriginal = itens.findIndex((item) => item === cardLateral);
-
-      if (indexOriginal !== -1) {
-        const direcao = indexOriginal > indiceAtual ? 1 : -1;
-        indiceAtual = indexOriginal;
-        trocarVideoComTransicao(direcao, atualizarCarrossel);
+    } else if (index === prevIndex) {
+      item.classList.add("lateral", "pos-esq");
+      item.style.display = "flex";
+      item.style.order = "1";
+      if (overlay) overlay.style.display = "block";
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+        video.controls = false;
+      }
+    } else if (index === nextIndex) {
+      item.classList.add("lateral", "pos-dir");
+      item.style.display = "flex";
+      item.style.order = "3";
+      if (overlay) overlay.style.display = "block";
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+        video.controls = false;
+      }
+    } else {
+      item.style.display = "none";
+      if (overlay) overlay.style.display = "block";
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+        video.controls = false;
       }
     }
   });
+
+  if (contador) {
+    const numFormatado = String(indiceAtual + 1).padStart(2, "0");
+    const totalFormatado = String(itens.length).padStart(2, "0");
+    contador.textContent = `${numFormatado} / ${totalFormatado}`;
+  }
+}
+
+function trocarVideoComTransicao(direcao, atualizarEstado) {
+  const frameCentral = document.querySelector(".card-video-mural.central .video-frame");
+
+  if (!frameCentral) {
+    atualizarEstado();
+    return;
+  }
+
+  clearTimeout(timerTransicaoVideo);
+  const classeSaida = direcao >= 0 ? "saindo-esq" : "saindo-dir";
+  frameCentral.classList.remove("saindo-esq", "saindo-dir");
+  frameCentral.classList.add(classeSaida);
+
+  timerTransicaoVideo = setTimeout(() => {
+    atualizarEstado();
+    frameCentral.classList.remove("saindo-esq", "saindo-dir");
+  }, 150);
+}
 
   // Bloqueia menu de contexto (botão direito) em todos os vídeos
   itens.forEach((item) => {

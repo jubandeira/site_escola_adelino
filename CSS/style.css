@@ -691,7 +691,18 @@ body {
     font-size: 2.5rem;
   }
 }
-
+@media (max-width: 768px) {
+  .container-diferenciais .card,
+  .container-diferenciais .card:hover,
+  .container-diferenciais .card:active {
+    transform: none !important;
+    border-top-color: #f5c249 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 10px 25px rgba(25, 36, 68, 0.06) !important;
+    cursor: default !important;
+    pointer-events: none;
+  }
+}
 @media (max-width: 600px) {
   .diferenciais-section {
     padding: 50px 20px;
@@ -708,12 +719,13 @@ body {
   }
 }
 .eja-section {
+  scroll-margin-top: 110px;
   display: flex;
   max-width: 1200px;
   margin: 40px auto;
   padding: 0 20px;
   gap: 50px;
-  align-items: stretch; /* Faz as duas colunas terem a mesma altura */
+  align-items: stretch;
 }
 
 .eja-image-container {
