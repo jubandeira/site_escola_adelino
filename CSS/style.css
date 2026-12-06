@@ -3418,7 +3418,7 @@ body.acess-links button {
   outline-offset: 2px;
 }
 
-body.acess-contraste,
+/* body.acess-contraste,
 body.acess-contraste section,
 body.acess-contraste header,
 body.acess-contraste footer,
@@ -3436,6 +3436,106 @@ body.acess-contraste h2,
 body.acess-contraste h3,
 body.acess-contraste a {
   color: #f5c249 !important;
+} */
+body.acess-contraste,
+body.acess-contraste section,
+body.acess-contraste header,
+body.acess-contraste footer,
+body.acess-contraste .card,
+body.acess-contraste .curso-card,
+body.acess-contraste .eja-documents-card,
+body.acess-contraste .destaque-item,
+body.acess-contraste .card-destaque,
+body.acess-contraste .card-movimento-escuro,
+body.acess-contraste .card-flutuante,
+body.acess-contraste .eja-floating-box,
+body.acess-contraste .modal-curso {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #f5c249 !important;
+}
+
+body.acess-contraste p,
+body.acess-contraste li,
+body.acess-contraste .destaque-texto,
+body.acess-contraste .checklist-nome,
+body.acess-contraste .videos-contador {
+  color: #ffffff !important;
+}
+
+body.acess-contraste h1,
+body.acess-contraste h2,
+body.acess-contraste h3,
+body.acess-contraste h4,
+body.acess-contraste a {
+  color: #f5c249 !important;
+}
+
+body.acess-contraste .btn-transparente,
+body.acess-contraste .filtro-btn,
+body.acess-contraste .btn-controle-mosaico,
+body.acess-contraste .btn-video-mural,
+body.acess-contraste .carrossel-formatura .btn-anterior {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #f5c249 !important;
+}
+
+body.acess-contraste .btn-amarelo,
+body.acess-contraste .btn-amarelo *,
+body.acess-contraste .eja-cta-button,
+body.acess-contraste .eja-cta-button *,
+body.acess-contraste .conheca-cta-button,
+body.acess-contraste .conheca-cta-button *,
+body.acess-contraste .modal-curso-btn,
+body.acess-contraste .modal-curso-btn *,
+body.acess-contraste .filtro-btn.ativo,
+body.acess-contraste .btn-pausar-mosaico,
+body.acess-contraste .btn-pausar-mosaico *,
+body.acess-contraste .carrossel-formatura .btn-proximo,
+body.acess-contraste .btn-reset {
+  background-color: #f5c249 !important;
+  color: #000000 !important;
+  border-color: #f5c249 !important;
+}
+/* Corrige o fundo dos itens do checklist do EJA e o cabeçalho ao rolar no Alto Contraste */
+body.acess-contraste .checklist-item,
+body.acess-contraste .checklist-item.marcado,
+body.acess-contraste .header-principal,
+body.acess-contraste .header-principal.rolando {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid #f5c249 !important;
+}
+
+body.acess-contraste .checklist-item *,
+body.acess-contraste .eja-progresso-header *,
+body.acess-contraste #eja-progresso-contador {
+  color: #ffffff !important;
+}
+
+body.acess-contraste .checklist-item input[type="checkbox"],
+body.acess-contraste .checklist-item .checkmark,
+body.acess-contraste .checklist-box {
+  border-color: #f5c249 !important;
+  accent-color: #f5c249;
+}
+
+body.acess-contraste #eja-barra-progresso {
+  background-color: #f5c249 !important;
+}
+/* Contorno completo nos cards de Destaque / Reportagens no Alto Contraste */
+body.acess-contraste article:has(.card-conteudo),
+body.acess-contraste article:has(.card-numero-grande) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #f5c249 !important;
+  border-top-width: 4px !important;
+}
+body.acess-contraste section {
+  border-bottom: 1px solid rgba(245, 194, 73, 0.45) !important;
 }
 
 @media (max-width: 768px) {
