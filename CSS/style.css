@@ -4421,3 +4421,21 @@ body.dark-mode .filtro-btn.ativo {
 body.dark-mode .card-link {
   color: #f5c249;
 }
+/* Afasta o botão de modo escuro do menu hambúrguer no mobile */
+@media (max-width: 950px) {
+  .btn-modo-escuro {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+    margin-right: 46px;
+  }
+}
+
+@media (max-width: 390px) {
+  .btn-modo-escuro {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+    margin-right: 40px;
+  }
+}
