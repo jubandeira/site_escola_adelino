@@ -4195,3 +4195,23 @@ body.acess-contraste .aviso-inscricoes-pill {
   border-radius: 50%;
   flex-shrink: 0;
 }
+
+/* Modo de leitura para dislexia */
+body.acess-dislexia *:not(.menu-acessibilidade):not(.menu-acessibilidade *) {
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+body.acess-dislexia p,
+body.acess-dislexia li,
+body.acess-dislexia label,
+body.acess-dislexia .descricao,
+body.acess-dislexia .description {
+  font-weight: 500 !important;
+  line-height: 1.65 !important;
+}
+
+/* Mantém o botão Restaurar alinhado ocupando as 2 colunas do painel */
+.painel-grid .btn-reset {
+  grid-column: 1 / -1;
+}

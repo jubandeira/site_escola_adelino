@@ -108,6 +108,7 @@ const decreaseBtn = document.getElementById("btn-diminuir-fonte");
 const btnContraste = document.getElementById("btn-alto-contraste");
 const btnCinza = document.getElementById("btn-escala-cinza");
 const btnLinks = document.getElementById("btn-sublinhar-links");
+const btnDislexia = document.getElementById("btn-dislexia");
 const btnResetAcess = document.getElementById("btn-resetar-acessibilidade");
 
 const elementosTexto = document.querySelectorAll(
@@ -190,16 +191,21 @@ if (btnLinks) {
     btnLinks.classList.toggle("ativo");
   });
 }
-
+if (btnDislexia) {
+  btnDislexia.addEventListener("click", () => {
+    document.body.classList.toggle("acess-dislexia");
+    btnDislexia.classList.toggle("ativo");
+  });
+}
 if (btnResetAcess) {
   btnResetAcess.addEventListener("click", () => {
     ajusteTamanho = 0;
     elementosTexto.forEach((el) => {
       el.style.fontSize = "";
     });
-    document.body.classList.remove("acess-contraste", "acess-links");
+    document.body.classList.remove("acess-contraste", "acess-links", "acess-dislexia");
     document.documentElement.classList.remove("acess-cinza");
-    [btnContraste, btnCinza, btnLinks].forEach(
+    [btnContraste, btnCinza, btnLinks, btnDislexia].forEach(
       (btn) => btn && btn.classList.remove("ativo")
     );
   });
