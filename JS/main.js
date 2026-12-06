@@ -100,7 +100,7 @@ if (carrosselFormatura) {
   });
 }
 
-// Botão de Acessibilidade e Fontes (Direto nos elementos)
+// Botão de Acessibilidade e Fontes
 const toggleBtn = document.getElementById("toggle-acessibilidade");
 const menuContainer = document.getElementById("menu-acessibilidade");
 const increaseBtn = document.getElementById("btn-aumentar-fonte");
@@ -354,7 +354,7 @@ if (menuToggle && navList) {
   });
 }
 
-// Faz seções, títulos e cards surgirem suavemente conforme o visitante rola a página
+// Animação de entrada ao rolar a página
 const elementosAnimados = document.querySelectorAll(
   "section h2, section p, .card, .curso-card, .card-conquistas, .carrossel-formatura"
 );
@@ -386,7 +386,7 @@ function tocarVideoDiretor(card) {
   video.play();
 }
 
-// --- CONTROLES DO MOSAICO DE CONQUISTAS ---
+// Controles do mosaico de conquistas
 let deslocamentoMosaico = 0;
 
 function obterLarguraCicloMosaico(track) {
@@ -466,7 +466,7 @@ function navegarMosaicoConquistas(direcao) {
   track.style.transform = `translateX(-${deslocamentoMosaico}px)`;
 }
 
-// --- 1. BARRA FININHA DE PROGRESSO DE LEITURA ---
+// Barra de progresso de leitura
 const barraProgresso = document.getElementById("barra-progresso-leitura");
 
 function atualizarBarraProgresso() {
@@ -484,7 +484,7 @@ function atualizarBarraProgresso() {
 window.addEventListener("scroll", atualizarBarraProgresso, { passive: true });
 atualizarBarraProgresso();
 
-// --- 2. CHECKLIST INTERATIVO DE DOCUMENTOS (EJA) ---
+// Checklist interativo de documentos (EJA)
 const CHAVE_CHECKLIST_EJA = "adelino_checklist_docs_v1";
 const checksEja = document.querySelectorAll(".eja-doc-check");
 const contadorEja = document.getElementById("eja-progresso-contador");
@@ -550,7 +550,7 @@ if (checksEja.length) {
   });
 }
 
-// --- 3. STATUS AUTOMÁTICO DA SECRETARIA ---
+// Status automático da secretaria
 function atualizarStatusSecretaria() {
   const elStatus = document.getElementById("status-secretaria");
   if (!elStatus) return;
@@ -587,7 +587,7 @@ function atualizarStatusSecretaria() {
 atualizarStatusSecretaria();
 setInterval(atualizarStatusSecretaria, 60000);
 
-// --- 4. CARROSSEL DO MURAL DE VÍDEOS ---
+// Carrossel do mural de vídeos
 document.addEventListener("DOMContentLoaded", function () {
   const track = document.getElementById("listaVideosMural");
   if (!track) return;

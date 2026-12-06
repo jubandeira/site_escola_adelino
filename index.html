@@ -89,7 +89,8 @@
                 </div>
             </div>
         </section>
-        <section class="diferenciais-section" >
+
+        <section class="diferenciais-section">
             <div class="container-diferenciais">
                 <div class="diferenciais-text">
                     <span class="subtitle">Por que escolher o Adelino?</span>
@@ -282,7 +283,7 @@
                     <div class="decoracao-pontos"></div>
 
                     <div class="video-player-card" id="video-diretor-trigger" onclick="tocarVideoDiretor(this)">
-                        <video id="video-diretor" class="video-capa" src="./video-diretor.mp4" preload="metadata"
+                        <video id="video-diretor" class="video-capa" src="./video-diretor.mp4#t=0.001" preload="metadata"
                             playsinline>
                         </video>
 
@@ -1058,6 +1059,30 @@
                 </div> -->
 
                 </div>
+        </section>
+        <section id="secao-inscricoes"
+            style="margin-top: 0px; padding: 24px 20px; text-align: center; ">
+            <div id="statusInscricao"
+                style="padding: 16px 24px; border-radius: 12px; font-weight: 700; display: inline-block; font-size: 1.05rem; max-width: 650px;">
+                <!-- O texto será injetado aqui pelo JavaScript -->
+            </div>
+
+            <script>
+                // Mude para 'true' quando as inscrições abrirem, ou deixe 'false' enquanto estiverem fechadas
+                const inscricoesAbertas = false;
+
+                const elementoStatus = document.getElementById("statusInscricao");
+
+                if (inscricoesAbertas) {
+                    elementoStatus.textContent = "As inscrições estão ABERTAS! Entre em contato pelo WhatsApp.";
+                    elementoStatus.style.color = "#166534";
+                    elementoStatus.style.backgroundColor = "#dcfce7";
+                } else {
+                    elementoStatus.textContent = "Inscrições temporariamente encerradas! Previsão de abertura: Fevereiro de 2027. Fique atento ao nosso site para mais novidades.";
+                    elementoStatus.style.color = "#991b1b";
+                    elementoStatus.style.backgroundColor = "#fee2e2";
+                }
+            </script>
         </section>
 
     </main>
