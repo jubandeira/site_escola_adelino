@@ -4128,3 +4128,70 @@ body.acess-contraste section {
   touch-action: pan-y;
   user-select: none;
 }
+
+@media (max-width: 600px) {
+  .aviso-inscricoes-pill {
+    border-radius: 14px;
+    font-size: 0.82rem;
+    padding: 10px 14px;
+  }
+}
+
+/* Mantém visível no Alto Contraste */
+body.acess-contraste .aviso-inscricoes-pill {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #f5c249 !important;
+}
+
+.cursos-direita {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.aviso-inscricoes-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  max-width: 100%;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+}
+
+.aviso-inscricoes-pill.fechadas {
+  background-color: #991b1b;
+  color: #ffffff;
+  border: 1.5px solid #fecaca;
+}
+
+.aviso-inscricoes-pill.fechadas .aviso-dot {
+  background-color: #fca5a5;
+  box-shadow: 0 0 0 3px rgba(254, 202, 202, 0.3);
+}
+
+
+/* Destaque verde quando estiverem abertas */
+.aviso-inscricoes-pill.abertas {
+  background-color: #15803d;
+  color: #ffffff;
+  border: 1.5px solid #bbf7d0;
+}
+
+.aviso-inscricoes-pill.abertas .aviso-dot {
+  background-color: #86efac;
+  box-shadow: 0 0 0 3px rgba(187, 247, 208, 0.3);
+}
+
+.aviso-inscricoes-pill .aviso-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

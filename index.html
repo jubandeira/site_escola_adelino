@@ -312,24 +312,30 @@
         <section class="cursos-section" id="cursos">
 
             <div class="cursos-header">
-                <div class="cursos-titles">
-                    <span class="cursos-subtitle">FORMAÇÃO PROFISSIONAL</span>
-                    <h2 class="cursos-title">Aprenda algo novo. Abra novos caminhos.</h2>
-                    <p class="cursos-description">Explore áreas de aprendizagem e consulte a escola sobre turmas e vagas
-                        atuais.</p>
-                </div>
-                <div class="filtros-cursos" role="tablist" aria-label="Filtrar cursos por área">
-                    <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
-                    <button class="filtro-btn" data-filtro="tecnologia">Tecnologia</button>
-                    <button class="filtro-btn" data-filtro="cultura">Cultura</button>
-                    <button class="filtro-btn" data-filtro="idiomas">Idiomas</button>
-                    <button class="filtro-btn" data-filtro="gastronomia">Gastronomia</button>
-                    <button class="filtro-btn" data-filtro="educacao">Educação</button>
-                    <button class="filtro-btn" data-filtro="esportes">Esportes</button>
-                </div>
+    <div class="cursos-titles">
+        <span class="cursos-subtitle">FORMAÇÃO PROFISSIONAL</span>
+        <h2 class="cursos-title">Aprenda algo novo. Abra novos caminhos.</h2>
+        <p class="cursos-description">Explore áreas de aprendizagem e consulte a escola sobre turmas e vagas
+            atuais.</p>
+    </div>
 
+    <div class="cursos-direita">
+        <div class="aviso-inscricoes-pill fechadas" id="statusInscricao" role="status" aria-live="polite">
+            <span class="aviso-dot" aria-hidden="true"></span>
+            <span class="aviso-texto">Inscrições encerradas no momento • Previsão: Fevereiro de 2027</span>
+        </div>
 
-            </div>
+        <div class="filtros-cursos" role="tablist" aria-label="Filtrar cursos por área">
+            <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+            <button class="filtro-btn" data-filtro="tecnologia">Tecnologia</button>
+            <button class="filtro-btn" data-filtro="cultura">Cultura</button>
+            <button class="filtro-btn" data-filtro="idiomas">Idiomas</button>
+            <button class="filtro-btn" data-filtro="gastronomia">Gastronomia</button>
+            <button class="filtro-btn" data-filtro="educacao">Educação</button>
+            <button class="filtro-btn" data-filtro="esportes">Esportes</button>
+        </div>
+    </div>
+</div>
 
             <div class="cursos-grid">
                 <div class="curso-card">
@@ -1059,30 +1065,6 @@
                 </div> -->
 
                 </div>
-        </section>
-        <section id="secao-inscricoes"
-            style="margin-top: 0px; padding: 24px 20px; text-align: center; ">
-            <div id="statusInscricao"
-                style="padding: 16px 24px; border-radius: 12px; font-weight: 700; display: inline-block; font-size: 1.05rem; max-width: 650px;">
-                <!-- O texto será injetado aqui pelo JavaScript -->
-            </div>
-
-            <script>
-                // Mude para 'true' quando as inscrições abrirem, ou deixe 'false' enquanto estiverem fechadas
-                const inscricoesAbertas = false;
-
-                const elementoStatus = document.getElementById("statusInscricao");
-
-                if (inscricoesAbertas) {
-                    elementoStatus.textContent = "As inscrições estão ABERTAS! Entre em contato pelo WhatsApp.";
-                    elementoStatus.style.color = "#166534";
-                    elementoStatus.style.backgroundColor = "#dcfce7";
-                } else {
-                    elementoStatus.textContent = "Inscrições temporariamente encerradas! Previsão de abertura: Fevereiro de 2027. Fique atento ao nosso site para mais novidades.";
-                    elementoStatus.style.color = "#991b1b";
-                    elementoStatus.style.backgroundColor = "#fee2e2";
-                }
-            </script>
         </section>
 
     </main>

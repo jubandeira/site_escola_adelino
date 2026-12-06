@@ -743,3 +743,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
   atualizarCarrossel();
 });
+
+// --- STATUS DAS INSCRIÇÕES (CURSOS) ---
+const inscricoesAbertas = false; // Mude para true quando abrirem
+const avisoInscricao = document.getElementById("statusInscricao");
+
+if (avisoInscricao) {
+  const textoAviso = avisoInscricao.querySelector(".aviso-texto");
+  avisoInscricao.classList.remove("abertas", "fechadas");
+
+  if (inscricoesAbertas) {
+    avisoInscricao.classList.add("abertas");
+    if (textoAviso) {
+      textoAviso.textContent = "Inscrições ABERTAS • Consulte as turmas disponíveis";
+    }
+  } else {
+    avisoInscricao.classList.add("fechadas");
+    if (textoAviso) {
+      textoAviso.textContent = "Inscrições encerradas no momento • Previsão: Fevereiro de 2027";
+    }
+  }
+} 
