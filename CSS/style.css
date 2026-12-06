@@ -4196,7 +4196,6 @@ body.acess-contraste .aviso-inscricoes-pill {
   flex-shrink: 0;
 }
 
-/* Modo de leitura para dislexia */
 body.acess-dislexia *:not(.menu-acessibilidade):not(.menu-acessibilidade *) {
   letter-spacing: 0.12em !important;
   word-spacing: 0.16em !important;
@@ -4211,7 +4210,53 @@ body.acess-dislexia .description {
   line-height: 1.65 !important;
 }
 
-/* Mantém o botão Restaurar alinhado ocupando as 2 colunas do painel */
 .painel-grid .btn-reset {
   grid-column: 1 / -1;
+}
+/* Botão de desmarcar todos no checklist do EJA */
+.checklist-acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+
+.btn-limpar-checklist {
+  background: transparent;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-limpar-checklist:not(:disabled):hover {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.btn-limpar-checklist:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+body.dark-mode .btn-limpar-checklist {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #cbd5e1;
+}
+
+body.dark-mode .btn-limpar-checklist:not(:disabled):hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+body.acess-contraste .btn-limpar-checklist {
+  background-color: #000000 !important;
+  color: #f5c249 !important;
+  border: 1px solid #f5c249 !important;
 }

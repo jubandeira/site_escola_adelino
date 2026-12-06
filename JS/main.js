@@ -495,6 +495,7 @@ const CHAVE_CHECKLIST_EJA = "adelino_checklist_docs_v1";
 const checksEja = document.querySelectorAll(".eja-doc-check");
 const contadorEja = document.getElementById("eja-progresso-contador");
 const barraEja = document.getElementById("eja-barra-progresso");
+const btnLimparEja = document.getElementById("btn-limpar-checklist-eja");
 
 if (checksEja.length) {
   const totalDocs = checksEja.length;
@@ -523,6 +524,10 @@ if (checksEja.length) {
         marcados === totalDocs
           ? `${marcados} de ${totalDocs} separados • Tudo pronto!`
           : `${marcados} de ${totalDocs} separados`;
+    }
+
+    if (btnLimparEja) {
+      btnLimparEja.disabled = marcados === 0;
     }
   }
 
@@ -554,6 +559,16 @@ if (checksEja.length) {
       salvarChecklistEja();
     });
   });
+
+  if (btnLimparEja) {
+    btnLimparEja.addEventListener("click", () => {
+      checksEja.forEach((cb) => {
+        cb.checked = false;
+      });
+      atualizarVisualChecklistEja();
+      salvarChecklistEja();
+    });
+  }
 }
 
 // Status automático da secretaria
