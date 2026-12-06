@@ -3451,26 +3451,57 @@ body.acess-links button {
   outline: 2px dashed #f5c249 !important;
   outline-offset: 2px;
 }
-
-/* body.acess-contraste,
-body.acess-contraste section,
-body.acess-contraste header,
-body.acess-contraste footer,
-body.acess-contraste .card,
-body.acess-contraste .curso-card,
-body.acess-contraste .eja-documents-card {
-  background-color: #000000 !important;
-  background-image: none !important;
-  color: #ffffff !important;
-  border-color: #f5c249 !important;
+/* Corrige o fundo da navbar e do menu mobile no Dark Mode */
+body.dark-mode header,
+body.dark-mode .header-principal,
+body.dark-mode .header-principal.rolando {
+  background: rgba(11, 17, 32, 0.96) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
 }
 
-body.acess-contraste h1,
-body.acess-contraste h2,
-body.acess-contraste h3,
-body.acess-contraste a {
+body.dark-mode .logo-texto h1,
+body.dark-mode .nav-list a {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .nav-list a:hover {
   color: #f5c249 !important;
-} */
+}
+
+body.dark-mode .menu-toggle .bar {
+  background-color: #f8fafc !important;
+}
+
+@media (max-width: 900px) {
+  body.dark-mode .navbar .nav-list {
+    background-color: #0b1120 !important;
+  }
+}
+
+/* Corrige o fundo da seção "Nossa Escola em Destaque" */
+body.dark-mode .secao-destaques {
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .destaques-header-dir,
+body.dark-mode .cursos-footer-note p {
+  color: #cbd5e1 !important;
+}
+
+/* Corrige os textos internos do Checklist EJA, caixa da foto e Conheça a Escola */
+body.dark-mode .checklist-item .checklist-nome,
+body.dark-mode .eja-floating-box p,
+body.dark-mode .destaque-item .destaque-texto,
+body.dark-mode .checklist-progresso-texto {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .eja-card-footer-text {
+  color: #94a3b8 !important;
+}
+
 body.acess-contraste,
 body.acess-contraste section,
 body.acess-contraste header,
@@ -4259,4 +4290,134 @@ body.acess-contraste .btn-limpar-checklist {
   background-color: #000000 !important;
   color: #f5c249 !important;
   border: 1px solid #f5c249 !important;
+}
+/* Botão de Modo Escuro no cabeçalho */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.btn-modo-escuro {
+  background: rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-modo-escuro:hover {
+  transform: scale(1.08);
+}
+
+/* --- TEMA ESCURO (DARK MODE) --- */
+body.dark-mode {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+body.dark-mode .header-principal,
+body.dark-mode .header-principal.rolando {
+  background-color: rgba(11, 17, 32, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .logo-texto h1,
+body.dark-mode .nav-list a {
+  color: #f8fafc;
+}
+
+body.dark-mode .logo-texto p {
+  color: #94a3b8;
+}
+
+body.dark-mode .btn-modo-escuro {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Seções claras passam para azul-noite */
+body.dark-mode .hero-section,
+body.dark-mode .diferenciais-section,
+body.dark-mode .conheca-secao,
+body.dark-mode .secao-formatura,
+body.dark-mode section:has(.eja-section) {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+body.dark-mode .cursos-section {
+  background-color: #111827;
+}
+
+/* Títulos e textos secundários */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode .eja-title,
+body.dark-mode .conheca-titulo,
+body.dark-mode .cursos-title {
+  color: #f8fafc;
+}
+
+body.dark-mode .hero-descricao,
+body.dark-mode .description,
+body.dark-mode .eja-description,
+body.dark-mode .conheca-descricao,
+body.dark-mode .cursos-description,
+body.dark-mode .header-direita,
+body.dark-mode .card-content p,
+body.dark-mode .card-body p {
+  color: #cbd5e1;
+}
+
+body.dark-mode .cursos-subtitle,
+body.dark-mode .subtitle,
+body.dark-mode .conheca-eyebrow {
+  color: #f5c249;
+}
+
+/* Cards e caixas internas */
+body.dark-mode .card,
+body.dark-mode .curso-card,
+body.dark-mode .eja-documents-card,
+body.dark-mode .destaque-item,
+body.dark-mode .card-flutuante,
+body.dark-mode .eja-floating-box,
+body.dark-mode .modal-curso {
+  background-color: #1e293b;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+body.dark-mode .checklist-item {
+  background-color: #0f172a;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+}
+
+body.dark-mode .btn-transparente {
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+body.dark-mode .filtro-btn {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+body.dark-mode .filtro-btn.ativo {
+  background-color: #f5c249;
+  color: #0f172a;
+}
+
+body.dark-mode .card-link {
+  color: #f5c249;
 }

@@ -785,3 +785,34 @@ if (avisoInscricao) {
     }
   }
 } 
+
+// --- MODO ESCURO (DARK MODE) ---
+const btnModoEscuro = document.getElementById("btn-modo-escuro");
+const CHAVE_TEMA = "adelino_tema_escuro";
+
+function aplicarTemaEscuro(ativo) {
+  document.body.classList.toggle("dark-mode", ativo);
+  if (btnModoEscuro) {
+    btnModoEscuro.textContent = ativo ? "☀️" : "🌙";
+    btnModoEscuro.setAttribute(
+      "aria-label",
+      ativo ? "Ativar modo claro" : "Ativar modo escuro"
+    );
+  }
+}
+
+try {
+  if (localStorage.getItem(CHAVE_TEMA) === "true") {
+    aplicarTemaEscuro(true);
+  }
+} catch (e) {}
+
+if (btnModoEscuro) {
+  btnModoEscuro.addEventListener("click", () => {
+    const vaiAtivar = !document.body.classList.contains("dark-mode");
+    aplicarTemaEscuro(vaiAtivar);
+    try {
+      localStorage.setItem(CHAVE_TEMA, String(vaiAtivar));
+    } catch (e) {}
+  });
+}
