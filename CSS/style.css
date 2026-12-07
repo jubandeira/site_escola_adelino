@@ -4512,3 +4512,17 @@ body.acess-contraste .btn-limpar-checklist {
     margin-right: 40px;
   }
 }
+.card-destaque {
+  cursor: default !important;
+}
+
+.card-fonte-link::after {
+  content: none !important;
+  display: none !important;
+}
+
+.card-fonte-link {
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
