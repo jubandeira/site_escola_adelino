@@ -3478,6 +3478,33 @@ body.dark-mode .menu-toggle .bar {
     background-color: #0b1120 !important;
   }
 }
+/* Corrige textos, divisor e botão do modal de cursos no Dark Mode */
+body.dark-mode .modal-curso-titulo {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .modal-curso-descricao {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .modal-curso-divisor {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.dark-mode .modal-curso-infos li,
+body.dark-mode .modal-curso-infos span,
+body.dark-mode .modal-curso-infos strong {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .modal-curso-btn {
+  background-color: #f5c249 !important;
+  color: #0f172a !important;
+}
+
+body.dark-mode .modal-curso-btn:hover {
+  background-color: #fbbf24 !important;
+}
 
 /* Corrige o fundo da seção "Nossa Escola em Destaque" */
 body.dark-mode .secao-destaques {
