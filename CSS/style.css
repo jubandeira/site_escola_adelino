@@ -3496,7 +3496,10 @@ body.dark-mode .modal-curso-infos span,
 body.dark-mode .modal-curso-infos strong {
   color: #f1f5f9 !important;
 }
-
+body.dark-mode .checklist-progresso-texto strong,
+body.dark-mode #eja-progresso-contador {
+  color: #f8fafc !important;
+}
 body.dark-mode .modal-curso-btn {
   background-color: #f5c249 !important;
   color: #0f172a !important;
